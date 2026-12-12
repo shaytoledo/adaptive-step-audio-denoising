@@ -8,12 +8,14 @@ so a dataset built here is identical to one built with `make_dataset.py build`.
 import argparse
 import csv
 import tempfile
+import threading
+import time
 from pathlib import Path
 
 import gradio as gr
 import pandas as pd
 
-from .builder import BuildError, build
+from .builder import BuildError, build, check
 from .config import (ESC50_CATEGORIES, ESC50_PROMPTS, ConfigError, default_config, draw_categories, load_config,
                      save_config, validate)
 from .esc50 import REPO_ROOT, default_cache_dir, download_esc50, find_esc50
@@ -26,6 +28,46 @@ TMP = Path(tempfile.mkdtemp(prefix="mixgen_ui_"))
 
 
 # ---------- helpers ----------
+STEP_NAMES = {"measuring ESC-50 clips (first time only)": "Measuring the ESC-50 clips (first time only, saved for next time)",
+              "mixing": "Mixing and writing files"}
+
+
+def _live(fn, title):
+    """Run fn(say) in a thread and yield a status line every half second while it runs:
+    what it is doing, a progress bar, the count and the elapsed time. The last item is
+    ("done", result); an exception from fn is raised again here."""
+    st = {"s": "", "a": 0, "b": 0}
+    box = {}
+
+    def say(step, a, b):
+        st.update(s=step, a=a, b=b)
+
+    def work():
+        try:
+            box["r"] = fn(say)
+        except Exception as e:  # handed back to the caller below
+            box["e"] = e
+
+    t = threading.Thread(target=work, daemon=True)
+    t.start()
+    t0 = time.time()
+    while t.is_alive():
+        t.join(0.5)
+        el = int(time.time() - t0)
+        if st["b"]:
+            w = 24
+            f = int(w * st["a"] / st["b"])
+            pct = int(100 * st["a"] / st["b"])
+            step = STEP_NAMES.get(st["s"], st["s"])
+            yield ("busy", f"⏳ **{title}** · {step}  \n{'▰' * f}{'▱' * (w - f)} {pct}% "
+                           f"({st['a']}/{st['b']}) · {el} s")
+        else:
+            yield ("busy", f"⏳ **{title}** · getting ready… {el} s")
+    if "e" in box:
+        raise box["e"]
+    yield ("done", box["r"])
+
+
 def _rows(df):
     """Gradio may hand a Dataframe back as pandas or as a list of lists."""
     if df is None:
@@ -170,6 +212,7 @@ def make_app(data_root="data", esc50=None):
                     min_overlap = gr.Slider(0, 1, value=0, step=0.05, label="Min overlap of target and interferer")
                     excl = gr.Textbox(label="Never mix these pairs", placeholder="rain-sea_waves, siren-clock_alarm")
             with gr.Row():
+                check_btn = gr.Button("Check it fits", variant="secondary")
                 prev_btn = gr.Button(f"Preview {N_PREVIEW} mixtures", variant="secondary")
                 build_btn = gr.Button("Build dataset", variant="primary")
                 save_btn = gr.Button("Save config")
@@ -242,43 +285,81 @@ def make_app(data_root="data", esc50=None):
                 raise BuildError("ESC-50 not found. Paste its folder path or press 'Download ESC-50'.")
             return root
 
-        def do_preview(*vals, progress=gr.Progress()):
+        def do_preview(*vals):
             esc = vals[-1]
             hidden = [gr.update(visible=False)] + [gr.update()] * 5
+            keep = [gr.update()] * (6 * N_PREVIEW)
             try:
                 cfg = ui_to_cfg(*vals[:-1])
-                out = build(cfg, esc_root(esc), data_root / "_preview", limit=N_PREVIEW, overwrite=True,
-                            progress=lambda s, a, b: progress(a / max(b, 1), desc=s))
+                root = esc_root(esc)
+                for kind, val in _live(lambda say: build(cfg, root, data_root / "_preview", limit=N_PREVIEW,
+                                                         overwrite=True, progress=say), "Building the preview"):
+                    if kind == "busy":
+                        yield [val] + keep
+                    else:
+                        out = val
             except (ConfigError, BuildError) as e:
-                return [f"❌ {e}"] + hidden * N_PREVIEW
+                yield [f"❌ {e}"] + hidden * N_PREVIEW
+                return
             with open(out / "metadata.csv", newline="", encoding="utf-8") as f:
                 rows = list(csv.DictReader(f))
-            outs = [f"Preview of the first {len(rows)} mixtures. Listen, then press **Build dataset**."]
+            outs = [f"✅ Preview of the first {len(rows)} mixtures is ready below. Listen, then press **Build dataset**."]
             for k in range(N_PREVIEW):
                 if k < len(rows):
                     t, a1, a2, a3, im = mix_view(out, rows[k])
                     outs += [gr.update(visible=True), t, a1, a2, a3, im]
                 else:
                     outs += hidden
-            return outs
+            yield outs
         slot_outs = [c for s in slots for c in s]
-        prev_btn.click(do_preview, cfg_inputs + [esc_path], [status] + slot_outs)
+        busy_btns = [check_btn, prev_btn, build_btn]
 
-        def do_build(*vals, progress=gr.Progress()):
+        def busy(msg):
+            return lambda: [msg] + [gr.update(interactive=False)] * len(busy_btns)
+
+        def idle():
+            return [gr.update(interactive=True)] * len(busy_btns)
+
+        prev_btn.click(busy("⏳ **Building the preview** · starting…"), None, [status] + busy_btns) \
+            .then(do_preview, cfg_inputs + [esc_path], [status] + slot_outs) \
+            .then(idle, None, busy_btns)
+
+        def do_check(*vals):
             esc = vals[-1]
             try:
                 cfg = ui_to_cfg(*vals[:-1])
-                out = build(cfg, esc_root(esc), data_root, progress=lambda s, a, b: progress(a / max(b, 1), desc=s))
+                root = esc_root(esc)
+                for kind, val in _live(lambda say: check(cfg, root, progress=say), "Checking"):
+                    yield ("✅ " + val) if kind == "done" else val
             except (ConfigError, BuildError) as e:
-                return f"❌ {e}", gr.update()
-            progress(1, desc="quality checks")
+                yield f"❌ {e}"
+        check_btn.click(busy("⏳ **Checking** · starting…"), None, [status] + busy_btns) \
+            .then(do_check, cfg_inputs + [esc_path], status) \
+            .then(idle, None, busy_btns)
+
+        def do_build(*vals):
+            esc = vals[-1]
+            try:
+                cfg = ui_to_cfg(*vals[:-1])
+                root = esc_root(esc)
+                for kind, val in _live(lambda say: build(cfg, root, data_root, progress=say), "Building the dataset"):
+                    if kind == "busy":
+                        yield val, gr.update()
+                    else:
+                        out = val
+            except (ConfigError, BuildError) as e:
+                yield f"❌ {e}", gr.update()
+                return
+            yield "⏳ **Building the dataset** · running the quality checks…", gr.update()
             res = run_checks(out)
             rep = write_report(out, res)
             head = "✅ All checks passed" if res["passed"] else "⚠️ Some checks failed"
             msg = (f"### Built `{out}`\n{head}. Full report with audio: `{rep}`  \n"
                    f"Commit `configs/datasets/{cfg['name']}.yaml` (press **Save config**) so others can rebuild it.\n\n" + checks_md(res))
-            return msg, gr.update(choices=list_datasets(data_root), value=cfg["name"])
-        build_btn.click(do_build, cfg_inputs + [esc_path], [status, ds])
+            yield msg, gr.update(choices=list_datasets(data_root), value=cfg["name"])
+        build_btn.click(busy("⏳ **Building the dataset** · starting…"), None, [status] + busy_btns) \
+            .then(do_build, cfg_inputs + [esc_path], [status, ds]) \
+            .then(idle, None, busy_btns)
 
         def do_save(*vals):
             try:

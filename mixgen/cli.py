@@ -1,6 +1,7 @@
 """Command line: python make_dataset.py <command> ...
 
   build    CONFIG            build the full dataset into data/<name>/ and write qc_report.html
+  check    CONFIG            check the dataset fits (enough clips) without building; says how many would fit
   preview  CONFIG [-n 4]     build only the first N mixtures into data/_preview/<name>/ to listen first
   qc       DATASET_DIR       re-run the quality checks and rewrite the report
   init     NAME              write a starter config to configs/datasets/NAME.yaml
@@ -12,7 +13,7 @@ import sys
 import time
 from pathlib import Path
 
-from .builder import BuildError, build
+from .builder import BuildError, build, check
 from .config import ESC50_PROMPTS, ConfigError, default_config, load_config, save_config
 from .esc50 import download_esc50, find_esc50
 from .qc import run_checks, write_report
@@ -62,6 +63,9 @@ def main(argv=None):
         p.add_argument("--overwrite", action="store_true", help="replace an existing dataset with the same name")
         if name == "preview":
             p.add_argument("-n", type=int, default=4, help="number of mixtures (default 4)")
+    c = sub.add_parser("check")
+    c.add_argument("config")
+    c.add_argument("--esc50")
     q = sub.add_parser("qc")
     q.add_argument("dataset_dir")
     i = sub.add_parser("init")
@@ -82,6 +86,8 @@ def main(argv=None):
             print(f"\nBuilt {out}")
             ok = _report(out)
             sys.exit(0 if ok else 1)
+        elif a.cmd == "check":
+            print(check(load_config(a.config), _esc50(a.esc50), progress=_bar))
         elif a.cmd == "qc":
             sys.exit(0 if _report(a.dataset_dir) else 1)
         elif a.cmd == "init":

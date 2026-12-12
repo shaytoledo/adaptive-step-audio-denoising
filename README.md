@@ -36,8 +36,9 @@ ESC-50 (~600 MB) is downloaded automatically the first time it is needed, to `~/
 python app.py
 ```
 Opens http://127.0.0.1:7860. **Build** tab: choose categories by hand or draw X of them at random (🎲 for another draw), edit prompts, TIR (fixed levels or a random range),
-mixtures per fold, folds and validation folds, then **Preview** 4 mixtures to listen, **Build dataset**, and
-**Save config**. **Listen** tab: pick a dataset, step through mixtures and hear mix / gt1 / gt2 with spectrograms,
+mixtures per fold, folds and validation folds, then **Check it fits** (says what is short and how many mixtures would fit), **Preview** 4 mixtures to listen,
+**Build dataset**, and **Save config**. Preview and Build check first, so nothing is written if the request doesn't fit.
+The first check measures the ESC-50 clips (~30 s); the result is cached in `~/.mixgen`, so later checks are instant. **Listen** tab: pick a dataset, step through mixtures and hear mix / gt1 / gt2 with spectrograms,
 and run the quality checks.
 
 On HPC (no screen): run `python app.py --no-browser` on the node and forward the port from your laptop with
@@ -47,6 +48,7 @@ On HPC (no screen): run `python app.py --no-browser` on the node and forward the
 ### Command line
 ```
 python make_dataset.py init my_set                              # starter config in configs/datasets/my_set.yaml
+python make_dataset.py check   configs/datasets/my_set.yaml     # enough clips? if not: what is short and how many fit
 python make_dataset.py preview configs/datasets/my_set.yaml     # first 4 mixtures -> data/_preview/my_set
 python make_dataset.py build   configs/datasets/my_set.yaml     # full dataset -> data/my_set + qc_report.html
 python make_dataset.py qc data/my_set                           # re-run the checks
