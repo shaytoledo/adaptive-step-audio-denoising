@@ -1,0 +1,29 @@
+# Dataset v1: the first 100 mixtures (reproduces data/esc50_v1 exactly).
+name: esc50_v1
+seed: 2026
+sample_rate: 16000
+folds: [1, 2, 3, 4, 5]
+mixtures_per_fold: 20
+tir:
+  mode: levels
+  levels: [-5, 0, 5]
+  range: [-10, 5]
+peak: 0.9
+min_active_s: 1.0
+active_threshold_db: 35
+min_overlap: 0.0
+exclude_pairs: []
+validation_folds: []
+categories:
+  dog: A dog barking
+  rooster: A rooster crowing
+  cat: A cat meowing
+  crying_baby: A baby crying
+  laughing: People laughing
+  church_bells: Church bells ringing
+  clock_alarm: An alarm clock ringing
+  siren: A siren wailing
+  car_horn: A car horn honking
+  chirping_birds: Birds chirping
+  rain: Rain falling
+  engine: An engine running

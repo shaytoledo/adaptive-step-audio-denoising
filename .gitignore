@@ -10,3 +10,6 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+
+# dataset builder previews
+data/_preview/
