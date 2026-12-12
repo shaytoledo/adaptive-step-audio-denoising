@@ -1,0 +1,101 @@
+mix_id,target_class,interferer_class,target_clip,interferer_clip,tir_db,prompt_target,prompt_interferer,split,fold,target_active_s,interferer_active_s,overlap_ratio,norm_gain
+mix_001,church_bells,chirping_birds,1-56907-A-46.wav,1-38560-A-14.wav,5,Church bells ringing,Birds chirping,,1,4.98,4.98,1.0,2.0456
+mix_002,clock_alarm,dog,1-72195-B-37.wav,1-32318-A-0.wav,-5,An alarm clock ringing,A dog barking,,1,2.5,1.74,0.424,0.19
+mix_003,siren,crying_baby,1-76831-C-42.wav,1-187207-A-20.wav,-5,A siren wailing,A baby crying,,1,4.98,3.66,0.735,0.2202
+mix_004,car_horn,dog,1-24076-A-43.wav,1-85362-A-0.wav,5,A car horn honking,A dog barking,,1,4.98,4.5,0.904,0.7469
+mix_005,chirping_birds,engine,1-38559-A-14.wav,1-62565-A-44.wav,0,Birds chirping,An engine running,,1,4.98,4.98,1.0,9.3785
+mix_006,rain,church_bells,1-56311-A-10.wav,1-48298-A-46.wav,0,Rain falling,Church bells ringing,,1,4.98,4.98,1.0,1.1027
+mix_007,engine,rain,1-50661-A-44.wav,1-17367-A-10.wav,5,An engine running,Rain falling,,1,4.98,4.98,1.0,0.38
+mix_008,dog,church_bells,1-59513-A-0.wav,1-21421-A-46.wav,-5,A dog barking,Church bells ringing,,1,3.37,4.98,1.0,0.5162
+mix_009,rooster,siren,1-34119-B-1.wav,1-31482-A-42.wav,0,A rooster crowing,A siren wailing,,1,1.94,4.98,1.0,4.7108
+mix_010,cat,dog,1-56380-B-5.wav,1-97392-A-0.wav,0,A cat meowing,A dog barking,,1,2.4,1.34,0.225,2.609
+mix_011,crying_baby,engine,1-22694-A-20.wav,1-22882-A-44.wav,-5,A baby crying,An engine running,,1,3.02,4.98,1.0,0.6059
+mix_012,laughing,rain,1-36164-A-26.wav,1-54958-A-10.wav,0,People laughing,Rain falling,,1,3.96,4.98,1.0,6.9093
+mix_013,church_bells,clock_alarm,1-13572-A-46.wav,1-67033-A-37.wav,5,Church bells ringing,An alarm clock ringing,,1,4.98,2.11,0.424,0.8106
+mix_014,clock_alarm,cat,1-74517-A-37.wav,1-47819-A-5.wav,-5,An alarm clock ringing,A cat meowing,,1,4.53,4.98,1.0,0.2693
+mix_015,siren,laughing,1-76831-E-42.wav,1-73123-A-26.wav,5,A siren wailing,People laughing,,1,4.98,1.66,0.333,0.3568
+mix_016,car_horn,laughing,1-26177-A-43.wav,1-30043-A-26.wav,0,A car horn honking,People laughing,,1,1.83,3.24,1.0,0.5724
+mix_017,chirping_birds,car_horn,1-100038-A-14.wav,1-26176-A-43.wav,-5,Birds chirping,A car horn honking,,1,4.98,1.18,0.237,1.0107
+mix_018,rain,crying_baby,1-21189-A-10.wav,1-60997-B-20.wav,0,Rain falling,A baby crying,,1,4.98,4.28,0.859,0.9057
+mix_019,engine,siren,1-61261-A-44.wav,1-54084-A-42.wav,-5,An engine running,A siren wailing,,1,4.98,4.98,1.0,1.3958
+mix_020,dog,chirping_birds,1-30344-A-0.wav,1-54918-A-14.wav,5,A dog barking,Birds chirping,,1,2.12,4.98,1.0,0.9181
+mix_021,rain,clock_alarm,2-87781-A-10.wav,2-102435-A-37.wav,0,Rain falling,An alarm clock ringing,,2,4.98,2.5,0.502,0.8752
+mix_022,engine,rooster,2-78651-A-44.wav,2-95035-A-1.wav,0,An engine running,A rooster crowing,,2,4.98,1.75,0.351,0.9288
+mix_023,dog,engine,2-118072-A-0.wav,2-106486-A-44.wav,5,A dog barking,An engine running,,2,1.0,4.98,1.0,0.8415
+mix_024,rooster,laughing,2-95258-A-1.wav,2-109759-B-26.wav,0,A rooster crowing,People laughing,,2,2.99,2.33,0.371,0.6293
+mix_025,cat,engine,2-83934-A-5.wav,2-106015-A-44.wav,-5,A cat meowing,An engine running,,2,4.98,4.98,1.0,1.4689
+mix_026,crying_baby,church_bells,2-80482-A-20.wav,2-59565-A-46.wav,0,A baby crying,Church bells ringing,,2,3.65,4.98,1.0,1.4211
+mix_027,laughing,church_bells,2-109759-A-26.wav,2-61618-A-46.wav,-5,People laughing,Church bells ringing,,2,2.46,4.98,1.0,0.4927
+mix_028,church_bells,chirping_birds,2-77347-A-46.wav,2-72547-D-14.wav,-5,Church bells ringing,Birds chirping,,2,4.98,4.88,0.98,0.7625
+mix_029,clock_alarm,rain,2-96063-A-37.wav,2-73027-A-10.wav,5,An alarm clock ringing,Rain falling,,2,4.95,4.98,1.0,6.314
+mix_030,siren,rooster,2-70052-B-42.wav,2-71162-A-1.wav,-5,A siren wailing,A rooster crowing,,2,3.82,2.1,0.55,0.2653
+mix_031,car_horn,laughing,2-144137-A-43.wav,2-79775-A-26.wav,5,A car horn honking,People laughing,,2,1.83,1.49,0.579,0.489
+mix_032,chirping_birds,rooster,2-122616-A-14.wav,2-95258-B-1.wav,0,Birds chirping,A rooster crowing,,2,3.61,3.94,0.789,1.2711
+mix_033,rain,siren,2-117625-A-10.wav,2-72688-A-42.wav,-5,Rain falling,A siren wailing,,2,4.98,4.98,1.0,0.8719
+mix_034,engine,siren,2-106487-A-44.wav,2-43806-A-42.wav,-5,An engine running,A siren wailing,,2,4.98,4.54,0.912,0.832
+mix_035,dog,cat,2-122104-B-0.wav,2-82274-B-5.wav,0,A dog barking,A cat meowing,,2,2.29,4.97,0.996,0.6818
+mix_036,rooster,rain,2-65750-A-1.wav,2-101676-A-10.wav,5,A rooster crowing,Rain falling,,2,1.9,4.98,1.0,0.338
+mix_037,cat,engine,2-69131-A-5.wav,2-107228-B-44.wav,0,A cat meowing,An engine running,,2,1.79,4.44,0.966,0.6079
+mix_038,crying_baby,rain,2-151079-A-20.wav,2-82367-A-10.wav,5,A baby crying,Rain falling,,2,3.59,4.98,1.0,1.5066
+mix_039,laughing,chirping_birds,2-60794-A-26.wav,2-72547-B-14.wav,-5,People laughing,Birds chirping,,2,4.98,4.98,1.0,0.1665
+mix_040,church_bells,chirping_birds,2-77346-A-46.wav,2-72547-A-14.wav,5,Church bells ringing,Birds chirping,,2,4.98,3.31,0.665,2.9821
+mix_041,crying_baby,laughing,3-152007-A-20.wav,3-110536-A-26.wav,0,A baby crying,People laughing,,3,3.58,1.13,0.159,0.9724
+mix_042,laughing,rain,3-126113-A-26.wav,3-157487-A-10.wav,5,People laughing,Rain falling,,3,3.96,4.98,1.0,1.2646
+mix_043,church_bells,dog,3-139109-A-46.wav,3-144028-A-0.wav,5,Church bells ringing,A dog barking,,3,4.98,4.5,0.904,0.6886
+mix_044,clock_alarm,chirping_birds,3-139958-A-37.wav,3-155578-A-14.wav,-5,An alarm clock ringing,Birds chirping,,3,2.52,4.98,1.0,0.3596
+mix_045,siren,church_bells,3-58772-A-42.wav,3-87936-B-46.wav,0,A siren wailing,Church bells ringing,,3,4.98,4.98,1.0,0.639
+mix_046,car_horn,church_bells,3-243726-A-43.wav,3-98869-A-46.wav,-5,A car horn honking,Church bells ringing,,3,4.98,4.98,1.0,6.9176
+mix_047,chirping_birds,cat,3-155584-A-14.wav,3-95697-A-5.wav,5,Birds chirping,A cat meowing,,3,4.98,1.57,0.315,4.5887
+mix_048,rain,crying_baby,3-140774-A-10.wav,3-151081-A-20.wav,-5,Rain falling,A baby crying,,3,4.97,4.53,0.909,0.6345
+mix_049,engine,crying_baby,3-141240-B-44.wav,3-152007-B-20.wav,5,An engine running,A baby crying,,3,4.98,4.61,0.926,5.4893
+mix_050,dog,rooster,3-157695-A-0.wav,3-154957-A-1.wav,0,A dog barking,A rooster crowing,,3,1.74,2.66,0.563,0.8301
+mix_051,rooster,siren,3-134049-A-1.wav,3-51909-A-42.wav,-5,A rooster crowing,A siren wailing,,3,2.97,4.98,1.0,0.6322
+mix_052,cat,siren,3-146965-A-5.wav,3-62878-A-42.wav,0,A cat meowing,A siren wailing,,3,4.73,4.98,1.0,5.795
+mix_053,crying_baby,church_bells,3-151081-B-20.wav,3-111102-A-46.wav,0,A baby crying,Church bells ringing,,3,4.18,4.98,1.0,0.7119
+mix_054,laughing,rain,3-118487-A-26.wav,3-143929-A-10.wav,-5,People laughing,Rain falling,,3,2.21,4.98,1.0,0.5252
+mix_055,church_bells,clock_alarm,3-87936-A-46.wav,3-132340-A-37.wav,0,Church bells ringing,An alarm clock ringing,,3,4.98,4.98,1.0,1.6271
+mix_056,clock_alarm,dog,3-117793-A-37.wav,3-180977-A-0.wav,5,An alarm clock ringing,A dog barking,,3,1.41,4.06,0.957,8.9339
+mix_057,siren,dog,3-51731-B-42.wav,3-155312-A-0.wav,-5,A siren wailing,A dog barking,,3,4.98,2.83,0.568,0.3958
+mix_058,car_horn,laughing,3-155234-A-43.wav,3-152997-A-26.wav,-5,A car horn honking,People laughing,,3,4.98,4.98,1.0,1.7071
+mix_059,chirping_birds,cat,3-156581-A-14.wav,3-146972-A-5.wav,0,Birds chirping,A cat meowing,,3,4.98,4.66,0.936,3.6538
+mix_060,rain,chirping_birds,3-142006-A-10.wav,3-155577-A-14.wav,5,Rain falling,Birds chirping,,3,4.98,4.98,1.0,1.6877
+mix_061,car_horn,rooster,4-175855-A-43.wav,4-164064-C-1.wav,0,A car horn honking,A rooster crowing,,4,2.43,1.57,0.646,1.5675
+mix_062,chirping_birds,car_horn,4-223127-A-14.wav,4-175845-A-43.wav,0,Birds chirping,A car horn honking,,4,4.98,4.02,0.807,7.1487
+mix_063,rain,laughing,4-181286-A-10.wav,4-132810-A-26.wav,-5,Rain falling,People laughing,,4,4.98,2.39,0.48,1.18
+mix_064,engine,crying_baby,4-201988-A-44.wav,4-185575-B-20.wav,-5,An engine running,A baby crying,,4,4.98,4.32,0.867,0.5752
+mix_065,dog,car_horn,4-207124-A-0.wav,4-178402-A-43.wav,5,A dog barking,A car horn honking,,4,2.39,1.74,0.167,1.1129
+mix_066,rooster,clock_alarm,4-164064-A-1.wav,4-204684-A-37.wav,-5,A rooster crowing,An alarm clock ringing,,4,1.77,4.98,1.0,0.6278
+mix_067,cat,rooster,4-120160-A-5.wav,4-170078-A-1.wav,0,A cat meowing,A rooster crowing,,4,1.71,1.92,0.901,0.35
+mix_068,crying_baby,rain,4-167077-C-20.wav,4-160999-A-10.wav,0,A baby crying,Rain falling,,4,3.89,4.95,0.992,1.048
+mix_069,laughing,church_bells,4-132816-A-26.wav,4-125825-B-46.wav,-5,People laughing,Church bells ringing,,4,4.34,4.98,1.0,0.353
+mix_070,church_bells,chirping_birds,4-156827-A-46.wav,4-223125-A-14.wav,5,Church bells ringing,Birds chirping,,4,4.98,4.98,1.0,0.4977
+mix_071,clock_alarm,laughing,4-189332-A-37.wav,4-167571-A-26.wav,-5,An alarm clock ringing,People laughing,,4,2.21,2.24,0.484,0.3993
+mix_072,siren,crying_baby,4-111671-B-42.wav,4-185575-A-20.wav,0,A siren wailing,A baby crying,,4,4.98,4.39,0.882,0.9779
+mix_073,car_horn,chirping_birds,4-175856-A-43.wav,4-159609-A-14.wav,5,A car horn honking,Birds chirping,,4,4.24,2.27,0.535,0.8767
+mix_074,chirping_birds,rain,4-159609-B-14.wav,4-166661-A-10.wav,0,Birds chirping,Rain falling,,4,2.12,4.98,1.0,0.4275
+mix_075,rain,crying_baby,4-163264-A-10.wav,4-167077-A-20.wav,-5,Rain falling,A baby crying,,4,4.98,4.26,0.855,0.5908
+mix_076,engine,laughing,4-186962-A-44.wav,4-181599-A-26.wav,-5,An engine running,People laughing,,4,4.98,4.98,1.0,0.1583
+mix_077,dog,siren,4-194754-A-0.wav,4-111671-A-42.wav,5,A dog barking,A siren wailing,,4,4.46,4.98,1.0,1.0822
+mix_078,rooster,car_horn,4-164021-A-1.wav,4-175846-A-43.wav,0,A rooster crowing,A car horn honking,,4,3.21,2.78,0.405,1.1518
+mix_079,cat,clock_alarm,4-133047-B-5.wav,4-198841-A-37.wav,5,A cat meowing,An alarm clock ringing,,4,4.8,4.76,0.954,0.9089
+mix_080,crying_baby,car_horn,4-59579-B-20.wav,4-191015-A-43.wav,5,A baby crying,A car horn honking,,4,2.01,4.98,1.0,0.8931
+mix_081,rooster,clock_alarm,5-200334-A-1.wav,5-223176-A-37.wav,0,A rooster crowing,An alarm clock ringing,,5,1.8,2.75,0.667,0.6101
+mix_082,cat,siren,5-214759-A-5.wav,5-160551-A-42.wav,-5,A cat meowing,A siren wailing,,5,1.56,4.98,1.0,0.7477
+mix_083,crying_baby,cat,5-198411-B-20.wav,5-172639-A-5.wav,-5,A baby crying,A cat meowing,,5,4.6,2.79,0.58,0.9957
+mix_084,laughing,siren,5-242932-A-26.wav,5-133989-A-42.wav,-5,People laughing,A siren wailing,,5,3.24,4.98,1.0,0.6101
+mix_085,church_bells,rooster,5-188716-A-46.wav,5-194930-B-1.wav,0,Church bells ringing,A rooster crowing,,5,4.98,2.39,0.48,1.074
+mix_086,clock_alarm,siren,5-219242-A-37.wav,5-133989-B-42.wav,0,An alarm clock ringing,A siren wailing,,5,3.22,4.98,1.0,3.1913
+mix_087,siren,chirping_birds,5-150409-A-42.wav,5-243449-A-14.wav,0,A siren wailing,Birds chirping,,5,4.98,1.35,0.271,0.6101
+mix_088,car_horn,chirping_birds,5-180156-A-43.wav,5-242491-A-14.wav,-5,A car horn honking,Birds chirping,,5,4.98,4.98,1.0,0.3609
+mix_089,chirping_birds,rooster,5-243459-B-14.wav,5-200339-A-1.wav,-5,Birds chirping,A rooster crowing,,5,4.96,1.77,0.353,2.482
+mix_090,rain,car_horn,5-195710-A-10.wav,5-179865-A-43.wav,5,Rain falling,A car horn honking,,5,4.98,2.49,0.5,3.7681
+mix_091,engine,car_horn,5-243773-A-44.wav,5-180156-C-43.wav,5,An engine running,A car horn honking,,5,4.98,4.98,1.0,4.3955
+mix_092,dog,cat,5-203128-A-0.wav,5-214759-B-5.wav,5,A dog barking,A cat meowing,,5,1.86,1.62,0.22,0.758
+mix_093,rooster,dog,5-234879-A-1.wav,5-203128-B-0.wav,0,A rooster crowing,A dog barking,,5,2.34,3.66,0.679,1.0442
+mix_094,cat,car_horn,5-172299-A-5.wav,5-179868-A-43.wav,5,A cat meowing,A car horn honking,,5,3.33,4.98,1.0,0.3551
+mix_095,crying_baby,church_bells,5-198411-E-20.wav,5-201170-A-46.wav,-5,A baby crying,Church bells ringing,,5,4.98,4.98,1.0,0.5521
+mix_096,laughing,clock_alarm,5-171118-A-26.wav,5-219242-B-37.wav,-5,People laughing,An alarm clock ringing,,5,3.67,3.84,0.689,2.6121
+mix_097,church_bells,dog,5-204741-A-46.wav,5-208030-A-0.wav,0,Church bells ringing,A dog barking,,5,4.98,3.53,0.709,1.7149
+mix_098,clock_alarm,cat,5-210612-A-37.wav,5-169983-A-5.wav,0,An alarm clock ringing,A cat meowing,,5,4.06,4.98,1.0,0.8605
+mix_099,siren,car_horn,5-117120-A-42.wav,5-179863-A-43.wav,5,A siren wailing,A car horn honking,,5,4.92,2.12,0.419,0.616
+mix_100,car_horn,clock_alarm,5-179866-A-43.wav,5-233645-A-37.wav,5,A car horn honking,An alarm clock ringing,,5,1.73,2.45,0.439,3.9512
