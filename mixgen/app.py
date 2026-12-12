@@ -136,7 +136,7 @@ def make_app(data_root="data", esc50=None):
                                       placeholder=f"empty = download to {default_cache_dir()}")
             with gr.Row():
                 dl_btn = gr.Button("Download ESC-50 (~600 MB)", size="sm")
-                load_cfg = gr.File(label="Load a config (.yaml)", file_types=[".yaml", ".yml"], height=90)
+                load_cfg = gr.UploadButton("📂 Load a config (.yaml)", file_types=[".yaml", ".yml"], size="sm")
 
             with gr.Row():
                 cat_mode = gr.Radio(["Manual", "Random"], value="Manual", label="Choose categories",
