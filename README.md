@@ -35,7 +35,7 @@ ESC-50 (~600 MB) is downloaded automatically the first time it is needed, to `~/
 ```
 python app.py
 ```
-Opens http://127.0.0.1:7860. **Build** tab: choose categories and prompts, TIR (fixed levels or a random range),
+Opens http://127.0.0.1:7860. **Build** tab: choose categories by hand or draw X of them at random (🎲 for another draw), edit prompts, TIR (fixed levels or a random range),
 mixtures per fold, folds and validation folds, then **Preview** 4 mixtures to listen, **Build dataset**, and
 **Save config**. **Listen** tab: pick a dataset, step through mixtures and hear mix / gt1 / gt2 with spectrograms,
 and run the quality checks.
@@ -68,7 +68,9 @@ python make_dataset.py categories                               # the 50 ESC-50 
 | min_overlap | minimum share of the target's sound that overlaps the interferer (0 = no constraint) |
 | exclude_pairs | category pairs never mixed together, e.g. `[[rain, sea_waves]]` |
 | validation_folds | folds marked `validation` in metadata.csv, the rest `test`; empty = blank |
-| categories | ESC-50 category -> text prompt for ZeroSep |
+| category_selection.mode | `manual`: use `categories` as listed; `random`: draw `count` of the 50 categories |
+| category_selection.count / seed | random mode: how many categories, and which draw (same seed = same categories on any machine) |
+| categories | ESC-50 category -> text prompt for ZeroSep. In random mode it is filled with the drawn categories (prompts you give for drawn categories are kept) |
 
 ### Team rules
 - A dataset is defined by its config: commit `configs/datasets/<name>.yaml` together with (or instead of) `data/<name>/`.

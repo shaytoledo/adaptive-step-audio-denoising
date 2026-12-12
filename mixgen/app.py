@@ -14,7 +14,8 @@ import gradio as gr
 import pandas as pd
 
 from .builder import BuildError, build
-from .config import ESC50_CATEGORIES, ESC50_PROMPTS, ConfigError, default_config, load_config, save_config, validate
+from .config import (ESC50_CATEGORIES, ESC50_PROMPTS, ConfigError, default_config, draw_categories, load_config,
+                     save_config, validate)
 from .esc50 import REPO_ROOT, default_cache_dir, download_esc50, find_esc50
 from .qc import run_checks, spectrogram_png, write_report
 
@@ -51,8 +52,10 @@ def parse_pairs(text):
     return pairs
 
 
-def ui_to_cfg(name, seed, cats, prompts, tir_mode, levels, rmin, rmax, mpf, folds, vfolds,
-              sr, peak, min_active, thr, min_overlap, excl):
+def ui_to_cfg(name, seed, cat_mode, cat_count, cat_seed, cats, prompts, tir_mode, levels, rmin, rmax, mpf, folds,
+              vfolds, sr, peak, min_active, thr, min_overlap, excl):
+    if cat_mode == "Random":
+        cats = draw_categories(int(cat_count), int(cat_seed))
     cfg = default_config()
     table = {str(r[0]): str(r[1]) for r in _rows(prompts) if r and r[0]}
     cfg.update({
@@ -70,6 +73,8 @@ def ui_to_cfg(name, seed, cats, prompts, tir_mode, levels, rmin, rmax, mpf, fold
         "min_overlap": float(min_overlap),
         "exclude_pairs": parse_pairs(excl),
         "validation_folds": sorted(int(f) for f in vfolds),
+        "category_selection": {"mode": "random" if cat_mode == "Random" else "manual",
+                               "count": int(cat_count), "seed": int(cat_seed)},
         "categories": {c: table.get(c, ESC50_PROMPTS[c]) for c in cats},
     })
     if float(thr).is_integer():
@@ -78,13 +83,14 @@ def ui_to_cfg(name, seed, cats, prompts, tir_mode, levels, rmin, rmax, mpf, fold
     return cfg
 
 
-def summary(mpf, folds, vfolds, tir_mode, levels, rmin, rmax, cats):
+def summary(mpf, folds, vfolds, tir_mode, levels, rmin, rmax, cats, cat_mode, cat_seed):
     n = int(mpf) * len(folds)
     nv = int(mpf) * len([f for f in vfolds if f in folds])
     split = f"validation {nv} / test {n - nv}" if nv else "split left blank (choose validation folds to fill it)"
     tir = (f"levels {', '.join(levels) or '—'} dB" if tir_mode.startswith("Fixed")
            else f"random between {rmin:g} and {rmax:g} dB")
-    return f"**{n} mixtures** · {len(cats)} categories · TIR {tir} · {split}"
+    how = f" (random draw #{int(cat_seed)})" if cat_mode == "Random" else ""
+    return f"**{n} mixtures** · {len(cats)} categories{how} · TIR {tir} · {split}"
 
 
 def checks_md(res):
@@ -132,6 +138,12 @@ def make_app(data_root="data", esc50=None):
                 dl_btn = gr.Button("Download ESC-50 (~600 MB)", size="sm")
                 load_cfg = gr.File(label="Load a config (.yaml)", file_types=[".yaml", ".yml"], height=90)
 
+            with gr.Row():
+                cat_mode = gr.Radio(["Manual", "Random"], value="Manual", label="Choose categories",
+                                    info="manual: tick them below; random: draw X of the 50 (same draw # = same categories)")
+                cat_count = gr.Slider(2, len(ESC50_CATEGORIES), value=12, step=1, label="How many (X)", visible=False)
+                cat_seed = gr.Number(value=0, precision=0, label="Draw #", visible=False)
+                redraw = gr.Button("🎲 New draw", visible=False)
             cats = gr.CheckboxGroup(ESC50_CATEGORIES, value=list(d["categories"]), label="Categories",
                                     info="each selected category is used as target and as interferer")
             prompts = gr.Dataframe(value=prompt_table(list(d["categories"])), headers=["category", "prompt"],
@@ -192,15 +204,27 @@ def make_app(data_root="data", esc50=None):
             l_img = gr.Image(type="filepath", show_label=False, height=220)
             qc_out = gr.Markdown()
 
-        cfg_inputs = [name, seed, cats, prompts, tir_mode, levels, rmin, rmax, mpf, folds, vfolds,
+        cfg_inputs = [name, seed, cat_mode, cat_count, cat_seed, cats, prompts, tir_mode, levels, rmin, rmax, mpf, folds, vfolds,
                       sr, peak, min_active, thr, min_overlap, excl]
-        sum_inputs = [mpf, folds, vfolds, tir_mode, levels, rmin, rmax, cats]
+        sum_inputs = [mpf, folds, vfolds, tir_mode, levels, rmin, rmax, cats, cat_mode, cat_seed]
 
         # ----- build tab wiring -----
         for comp in sum_inputs:
             comp.change(summary, sum_inputs, info)
         app.load(summary, sum_inputs, info)
         cats.change(prompt_table, [cats, prompts], prompts)
+
+        def apply_cat_mode(mode, count, draw):
+            rnd = mode == "Random"
+            sel = draw_categories(int(count), int(draw)) if rnd else gr.update()
+            return (gr.update(visible=rnd), gr.update(visible=rnd), gr.update(visible=rnd),
+                    gr.update(value=sel, interactive=not rnd) if rnd else gr.update(interactive=True))
+        cat_mode.change(apply_cat_mode, [cat_mode, cat_count, cat_seed], [cat_count, cat_seed, redraw, cats])
+        draw_inputs = [cat_mode, cat_count, cat_seed]
+        cat_count.release(lambda m, c, s: draw_categories(int(c), int(s)) if m == "Random" else gr.update(), draw_inputs, cats)
+        cat_seed.submit(lambda m, c, s: draw_categories(int(c), int(s)) if m == "Random" else gr.update(), draw_inputs, cats)
+        cat_seed.blur(lambda m, c, s: draw_categories(int(c), int(s)) if m == "Random" else gr.update(), draw_inputs, cats)
+        redraw.click(lambda c, s: (int(s) + 1, draw_categories(int(c), int(s) + 1)), [cat_count, cat_seed], [cat_seed, cats])
         tir_mode.change(lambda m: (gr.update(visible=m.startswith("Fixed")), gr.update(visible=not m.startswith("Fixed")),
                                    gr.update(visible=not m.startswith("Fixed"))), tir_mode, [levels, rmin, rmax])
 
@@ -275,7 +299,11 @@ def make_app(data_root="data", esc50=None):
                 return [gr.update()] * len(cfg_inputs) + [f"❌ Could not load config: {e}"]
             t = c["tir"]
             fmt = lambda v: ("+" if v > 0 else "") + (str(int(v)) if float(v).is_integer() else str(v))
-            return [c["name"], c["seed"], list(c["categories"]), [[k, v] for k, v in c["categories"].items()],
+            sel = c.get("category_selection") or {}
+            rnd = sel.get("mode") == "random"
+            return [c["name"], c["seed"], "Random" if rnd else "Manual", gr.update(value=sel.get("count", 12), visible=rnd),
+                    gr.update(value=sel.get("seed", 0), visible=rnd), gr.update(value=list(c["categories"]), interactive=not rnd),
+                    [[k, v] for k, v in c["categories"].items()],
                     "Fixed levels" if t["mode"] == "levels" else "Random range", [fmt(v) for v in t["levels"]],
                     t["range"][0], t["range"][1], c["mixtures_per_fold"], [str(f) for f in c["folds"]],
                     [str(f) for f in c.get("validation_folds") or []], c["sample_rate"], c["peak"], c["min_active_s"],

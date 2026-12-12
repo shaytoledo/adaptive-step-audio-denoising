@@ -23,7 +23,7 @@ import soundfile as sf
 
 from . import __version__
 from .audio import HOP, active_mask, active_rms, load_resampled, overlap_ratio
-from .config import config_hash, save_config, validate
+from .config import config_hash, resolve_categories, save_config, validate
 from .esc50 import REPO_ROOT, read_meta
 
 COLUMNS = ["mix_id", "target_class", "interferer_class", "target_clip", "interferer_clip", "tir_db",
@@ -61,6 +61,7 @@ def content_hash(dataset_dir):
 def build(cfg, esc50_root, out_root="data", limit=None, overwrite=False, progress=None):
     """Build the dataset described by cfg. limit=N builds only the first N mixtures (preview).
     progress(stage:str, done:int, total:int) is called as work proceeds."""
+    resolve_categories(cfg)
     validate(cfg)
     say = progress or (lambda *a: None)
     sr = int(cfg["sample_rate"])
@@ -131,13 +132,15 @@ def _build(cfg, esc50_root, out_dir, limit, say, sr, rng, cats, thr, excl, folds
             lo, hi = tir_cfg["range"]
             tirs = [round(float(v), 1) for v in rng.uniform(lo, hi, n_per_fold)]
 
-        for tcat, tir in zip(targets, tirs):
+        for k, (tcat, tir) in enumerate(zip(targets, tirs)):
             if limit is not None and idx >= limit:
                 break
             if not pool[(fold, tcat)]:
                 raise BuildError(f"ran out of '{tcat}' clips in fold {fold}. "
                                  f"Lower mixtures_per_fold, add categories, or lower min_active_s.")
-            choices = [c for c in cats if c != tcat and pool[(fold, c)] and not _excluded(tcat, c, excl)]
+            # clips still needed as targets later in this fold are reserved, so they are not used up as interferers
+            need = {c: targets[k + 1:].count(c) for c in cats}
+            choices = [c for c in cats if c != tcat and len(pool[(fold, c)]) > need[c] and not _excluded(tcat, c, excl)]
             if not choices:
                 raise BuildError(f"no interferer category left for '{tcat}' in fold {fold}. "
                                  f"Lower mixtures_per_fold or remove excluded pairs.")
