@@ -1,0 +1,8 @@
+# mixgen (dataset builder): python 3.9+
+numpy
+scipy
+soundfile
+pyyaml
+matplotlib
+pandas
+gradio>=5
