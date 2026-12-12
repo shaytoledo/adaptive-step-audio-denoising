@@ -186,7 +186,7 @@ def make_app(data_root="data", esc50=None):
                     im = gr.Image(type="filepath", show_label=False, height=200)
                 slots.append((grp, t, a1, a2, a3, im))
 
-        with gr.Tab("Listen"):
+        with gr.Tab("Listen") as listen_tab:
             with gr.Row():
                 ds = gr.Dropdown(list_datasets(data_root), label="Dataset", scale=3)
                 refresh = gr.Button("Refresh list", scale=1)
@@ -332,6 +332,10 @@ def make_app(data_root="data", esc50=None):
                 row = next(r for r in csv.DictReader(f) if r["mix_id"] == mid)
             return mix_view(data_root / name, row)
         mix_id.change(show_mix, [ds, mix_id], [l_title, l1, l2, l3, l_img])
+        # Players filled while the tab was hidden can come up without a waveform in some browsers.
+        # Reload them whenever the tab is opened, so the waveform is drawn while it is visible.
+        listen_tab.select(lambda: (None, None, None), None, [l1, l2, l3]) \
+            .then(show_mix, [ds, mix_id], [l_title, l1, l2, l3, l_img])
 
         def step(name, mid, delta):
             if not name or not mid:
