@@ -13,7 +13,7 @@ from pathlib import Path
 import gradio as gr
 import pandas as pd
 
-from .builder import BuildError, build
+from .builder import BuildError, build, check
 from .config import (ESC50_CATEGORIES, ESC50_PROMPTS, ConfigError, default_config, draw_categories, load_config,
                      save_config, validate)
 from .esc50 import REPO_ROOT, default_cache_dir, download_esc50, find_esc50
@@ -170,6 +170,7 @@ def make_app(data_root="data", esc50=None):
                     min_overlap = gr.Slider(0, 1, value=0, step=0.05, label="Min overlap of target and interferer")
                     excl = gr.Textbox(label="Never mix these pairs", placeholder="rain-sea_waves, siren-clock_alarm")
             with gr.Row():
+                check_btn = gr.Button("Check it fits", variant="secondary")
                 prev_btn = gr.Button(f"Preview {N_PREVIEW} mixtures", variant="secondary")
                 build_btn = gr.Button("Build dataset", variant="primary")
                 save_btn = gr.Button("Save config")
@@ -262,7 +263,29 @@ def make_app(data_root="data", esc50=None):
                     outs += hidden
             return outs
         slot_outs = [c for s in slots for c in s]
-        prev_btn.click(do_preview, cfg_inputs + [esc_path], [status] + slot_outs)
+        busy_btns = [check_btn, prev_btn, build_btn]
+
+        def busy(msg):
+            return lambda: [msg] + [gr.update(interactive=False)] * len(busy_btns)
+
+        def idle():
+            return [gr.update(interactive=True)] * len(busy_btns)
+
+        first = " The first time, it measures the ESC-50 clips, which takes about half a minute."
+        prev_btn.click(busy("⏳ Building the preview…" + first), None, [status] + busy_btns) \
+            .then(do_preview, cfg_inputs + [esc_path], [status] + slot_outs) \
+            .then(idle, None, busy_btns)
+
+        def do_check(*vals, progress=gr.Progress()):
+            esc = vals[-1]
+            try:
+                cfg = ui_to_cfg(*vals[:-1])
+                return "✅ " + check(cfg, esc_root(esc), progress=lambda s, a, b: progress(a / max(b, 1), desc=s))
+            except (ConfigError, BuildError) as e:
+                return f"❌ {e}"
+        check_btn.click(busy("⏳ Checking…" + first), None, [status] + busy_btns) \
+            .then(do_check, cfg_inputs + [esc_path], status) \
+            .then(idle, None, busy_btns)
 
         def do_build(*vals, progress=gr.Progress()):
             esc = vals[-1]
@@ -278,7 +301,9 @@ def make_app(data_root="data", esc50=None):
             msg = (f"### Built `{out}`\n{head}. Full report with audio: `{rep}`  \n"
                    f"Commit `configs/datasets/{cfg['name']}.yaml` (press **Save config**) so others can rebuild it.\n\n" + checks_md(res))
             return msg, gr.update(choices=list_datasets(data_root), value=cfg["name"])
-        build_btn.click(do_build, cfg_inputs + [esc_path], [status, ds])
+        build_btn.click(busy("⏳ Building the dataset…" + first), None, [status] + busy_btns) \
+            .then(do_build, cfg_inputs + [esc_path], [status, ds]) \
+            .then(idle, None, busy_btns)
 
         def do_save(*vals):
             try:
