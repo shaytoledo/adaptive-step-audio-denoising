@@ -5,7 +5,7 @@ BGU GenAI course project: adaptive diffusion step count for audio denoising (20 
 ```
 data/        100 two-source mixtures from ESC-50 + metadata.csv  (see data/README.md)
 scripts/     build_mixtures.py (rebuild the dataset), qc.py (quality checks)
-docs/        team work plan, example spectrograms
+docs/        submitted project proposal, team work plan, example spectrograms
 ```
 
 ## Status
