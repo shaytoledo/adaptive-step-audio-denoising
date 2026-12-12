@@ -1,0 +1,12 @@
+# ZeroSep outputs and large run artifacts stay out of git (Drive / HPC)
+outputs/
+*.ckpt
+*.safetensors
+# local copies of external data and code
+ESC-50/
+ZeroSep/
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
