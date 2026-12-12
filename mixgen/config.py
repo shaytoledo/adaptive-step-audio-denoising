@@ -87,6 +87,11 @@ DEFAULTS = {
     "min_overlap": 0.0,                # minimum share of the target's sound that overlaps the interferer
     "exclude_pairs": [],               # e.g. [["rain", "sea_waves"]] - never mix these two (either order)
     "validation_folds": [],            # folds marked "validation" in metadata.csv; others "test". Empty = leave blank
+    "category_selection": {
+        "mode": "manual",              # "manual": use `categories` as listed; "random": draw `count` categories
+        "count": 12,                   # random: how many categories to draw from the 50
+        "seed": 0,                     # random: which draw (same seed = same categories)
+    },
     "categories": {c: ESC50_PROMPTS[c] for c in V1_CATEGORIES},
 }
 
@@ -109,10 +114,33 @@ def _merge(base, over):
     return out
 
 
+def draw_categories(count, seed):
+    """The categories picked by a random draw: same (count, seed) = same categories, on any machine."""
+    import numpy as np
+    rng = np.random.default_rng(int(seed))
+    picked = set(rng.choice(ESC50_CATEGORIES, size=int(count), replace=False).tolist())
+    return [c for c in ESC50_CATEGORIES if c in picked]
+
+
+def resolve_categories(cfg):
+    """In random mode, fill `categories` with the drawn list, keeping any custom prompts already given."""
+    sel = cfg.get("category_selection") or {}
+    if sel.get("mode") == "random":
+        count = int(sel.get("count", 0))
+        if not 2 <= count <= len(ESC50_CATEGORIES):
+            raise ConfigError(f"category_selection.count must be between 2 and {len(ESC50_CATEGORIES)}")
+        old = cfg.get("categories") or {}
+        cfg["categories"] = {c: old.get(c, ESC50_PROMPTS[c]) for c in draw_categories(count, sel.get("seed", 0))}
+    return cfg
+
+
 def load_config(path):
     with open(path, encoding="utf-8") as f:
         data = yaml.safe_load(f) or {}
     cfg = _merge(DEFAULTS, data)
+    if (data.get("category_selection") or {}).get("mode") == "random" and "categories" not in data:
+        cfg["categories"] = {}          # don't keep the default 12 prompts around in random mode
+    resolve_categories(cfg)
     validate(cfg)
     return cfg
 
@@ -135,7 +163,10 @@ def _norm(v):
 
 
 def config_hash(cfg):
-    return hashlib.sha256(json.dumps(_norm(cfg), sort_keys=True).encode()).hexdigest()[:12]
+    c = dict(cfg)
+    if (c.get("category_selection") or {}).get("mode", "manual") == "manual":
+        c.pop("category_selection", None)   # irrelevant in manual mode; keeps older configs' hashes
+    return hashlib.sha256(json.dumps(_norm(c), sort_keys=True).encode()).hexdigest()[:12]
 
 
 def validate(cfg):
@@ -183,6 +214,9 @@ def validate(cfg):
     for p in cfg.get("exclude_pairs") or []:
         if not (isinstance(p, (list, tuple)) and len(p) == 2):
             errs.append(f"exclude_pairs entries must be pairs, got {p!r}")
+    sel = cfg.get("category_selection") or {}
+    if sel.get("mode", "manual") not in ("manual", "random"):
+        errs.append('category_selection.mode must be "manual" or "random"')
     if errs:
         raise ConfigError("; ".join(errs))
     return True
