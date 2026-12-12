@@ -17,7 +17,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 if __name__ == "__main__":
     cfg = load_config(REPO / "configs/datasets/esc50_v1.yaml")
-    expected = json.load(open(REPO / "data/esc50_v1/manifest.json"))["content_sha256"]
+    expected = json.load(open(REPO / "data/esc50_v1/manifest.json", encoding="utf-8"))["content_sha256"]
     with tempfile.TemporaryDirectory() as tmp:
         got = content_hash(build(cfg, _esc50(None), tmp))
     ok = got == expected

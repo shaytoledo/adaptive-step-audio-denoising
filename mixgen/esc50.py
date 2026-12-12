@@ -62,5 +62,5 @@ def download_esc50(dest=None, progress=None):
 
 
 def read_meta(root):
-    with open(Path(root) / "meta" / "esc50.csv", newline="") as f:
+    with open(Path(root) / "meta" / "esc50.csv", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
