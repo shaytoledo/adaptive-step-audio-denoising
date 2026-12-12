@@ -227,7 +227,7 @@ def make_app(data_root="data", esc50=None):
                             progress=lambda s, a, b: progress(a / max(b, 1), desc=s))
             except (ConfigError, BuildError) as e:
                 return [f"❌ {e}"] + hidden * N_PREVIEW
-            with open(out / "metadata.csv", newline="") as f:
+            with open(out / "metadata.csv", newline="", encoding="utf-8") as f:
                 rows = list(csv.DictReader(f))
             outs = [f"Preview of the first {len(rows)} mixtures. Listen, then press **Build dataset**."]
             for k in range(N_PREVIEW):
@@ -287,17 +287,20 @@ def make_app(data_root="data", esc50=None):
         def pick_dataset(name):
             if not name:
                 return None, gr.update(choices=[], value=None)
-            with open(data_root / name / "metadata.csv", newline="") as f:
+            with open(data_root / name / "metadata.csv", newline="", encoding="utf-8") as f:
                 rows = list(csv.DictReader(f))
             ids = [r["mix_id"] for r in rows]
             return pd.DataFrame(rows), gr.update(choices=ids, value=ids[0] if ids else None)
         ds.change(pick_dataset, ds, [table, mix_id])
+        # the dropdown starts with the first dataset already selected, which fires no change event,
+        # so load it when the page opens
+        app.load(pick_dataset, ds, [table, mix_id])
         refresh.click(lambda: gr.update(choices=list_datasets(data_root)), None, ds)
 
         def show_mix(name, mid):
             if not name or not mid:
                 return "", None, None, None, None
-            with open(data_root / name / "metadata.csv", newline="") as f:
+            with open(data_root / name / "metadata.csv", newline="", encoding="utf-8") as f:
                 row = next(r for r in csv.DictReader(f) if r["mix_id"] == mid)
             return mix_view(data_root / name, row)
         mix_id.change(show_mix, [ds, mix_id], [l_title, l1, l2, l3, l_img])
@@ -305,7 +308,7 @@ def make_app(data_root="data", esc50=None):
         def step(name, mid, delta):
             if not name or not mid:
                 return gr.update()
-            with open(data_root / name / "metadata.csv", newline="") as f:
+            with open(data_root / name / "metadata.csv", newline="", encoding="utf-8") as f:
                 ids = [r["mix_id"] for r in csv.DictReader(f)]
             return ids[(ids.index(mid) + delta) % len(ids)]
         prev_mix.click(lambda n, m: step(n, m, -1), [ds, mix_id], mix_id)

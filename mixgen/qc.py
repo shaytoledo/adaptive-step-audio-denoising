@@ -20,7 +20,7 @@ LSB = 1 / 32768
 
 def read_dataset(dataset_dir):
     d = Path(dataset_dir)
-    with open(d / "metadata.csv", newline="") as f:
+    with open(d / "metadata.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     cfg = yaml.safe_load(open(d / "config.yaml", encoding="utf-8")) if (d / "config.yaml").exists() else {}
     return rows, cfg
@@ -139,7 +139,7 @@ def write_report(dataset_dir, result=None, n_examples=6):
         return "<table><tr><th>" + a + "</th><th>" + b + "</th></tr>" + "".join(
             f"<tr><td>{html.escape(str(k))}</td><td>{v}</td></tr>" for k, v in sorted(dct.items(), key=lambda x: str(x[0]))) + "</table>"
 
-    manifest = json.load(open(d / "manifest.json")) if (d / "manifest.json").exists() else {}
+    manifest = json.load(open(d / "manifest.json", encoding="utf-8")) if (d / "manifest.json").exists() else {}
     checks_html = "".join(f"<tr class={'ok' if ok else 'bad'}><td>{'✔' if ok else '✘'}</td><td>{html.escape(n)}</td><td>{html.escape(str(det))}</td></tr>"
                           for n, ok, det in result["checks"])
     page = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>QC – {html.escape(d.name)}</title>
@@ -161,5 +161,5 @@ content hash {html.escape(str(manifest.get('content_sha256',''))[:12])} · confi
 
     if manifest:
         manifest["qc"] = {"passed": result["passed"], "failed": [n for n, ok, _ in result["checks"] if not ok]}
-        json.dump(manifest, open(d / "manifest.json", "w"), indent=2)
+        json.dump(manifest, open(d / "manifest.json", "w", encoding="utf-8"), indent=2)
     return d / "qc_report.html"

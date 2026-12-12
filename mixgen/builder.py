@@ -187,7 +187,7 @@ def _build(cfg, esc50_root, out_dir, limit, say, sr, rng, cats, thr, excl, folds
                 overlap_ratio=round(ov, 3), norm_gain=round(float(norm), 4)))
             say("mixing", idx, total)
 
-    with open(out_dir / "metadata.csv", "w", newline="") as f:
+    with open(out_dir / "metadata.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
         w.writerows(out_rows)
