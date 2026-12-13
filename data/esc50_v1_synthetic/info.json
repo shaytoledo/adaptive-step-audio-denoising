@@ -1,0 +1,16 @@
+{
+  "source_dataset": "esc50_v1",
+  "mixtures": 20,
+  "levels_target_percent": [
+    100,
+    90,
+    80,
+    70,
+    50,
+    20,
+    0
+  ],
+  "files": 140,
+  "formula": "output = A/100 * gt1 + B/100 * gt2",
+  "sample_rate": 16000
+}

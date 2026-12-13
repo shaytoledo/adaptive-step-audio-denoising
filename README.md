@@ -4,6 +4,7 @@ BGU GenAI course project: adaptive diffusion step count for audio denoising (20 
 ## Repository structure
 ```
 mixgen/              dataset builder: core, command line, browser interface, quality checks
+evaluation/          metrics (CLAP-T, CLAP-A, LPAPS, SI-SDR) and synthetic test outputs
 make_dataset.py      command line entry point
 app.py               browser interface entry point
 configs/datasets/    one YAML "recipe" per dataset (commit these)
@@ -16,7 +17,8 @@ docs/                submitted project proposal, team work plan
 - [x] Mixture dataset esc50_v1 – 100 mixtures, 12 categories, TIR -5 / 0 / +5 dB, split column blank (choose validation folds after timing runs)
 - [x] mixgen – build more datasets from a config or in the browser, with listening and quality checks
 - [ ] ZeroSep runs at 10 / 20 / 30 / 40 / 50 steps on HPC
-- [ ] Metrics (LPAPS, CLAP-T, CLAP-A) and quality-vs-runtime analysis
+- [x] Metrics code (LPAPS, CLAP-T, CLAP-A, SI-SDR) tested on synthetic outputs `esc50_v1_synthetic`: see [evaluation/README.md](evaluation/README.md)
+- [ ] Quality-vs-runtime analysis on real ZeroSep outputs
 
 ## Building datasets with mixgen
 
