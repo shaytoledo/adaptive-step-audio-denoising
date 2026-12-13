@@ -18,6 +18,7 @@ All files are mono 16-bit PCM WAV, 5 s; `mix = gt1 + gt2`.
 | name | mixtures | categories | TIR | notes |
 |---|---|---|---|---|
 | esc50_v1 | 100 (20 per fold) | 12 | -5 / 0 / +5 dB (35 / 35 / 30) | split column blank: choose validation folds after timing runs |
+| esc50_v1_synthetic | 20 of esc50_v1 x 7 levels = 140 files | – | – | not mixtures: fake separation outputs `A%*gt1 + B%*gt2` for testing the metrics; `samples.xlsx` explains every file, `metrics/` has the scores. Built by `evaluation/make_synthetic_outputs.py` |
 
 ## metadata.csv columns
 | column | meaning |

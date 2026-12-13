@@ -1,0 +1,13 @@
+# metrics (evaluation/): on top of requirements.txt, then: pip install --no-deps laion_clap
+torch
+librosa
+torchlibrosa
+transformers<4.50
+ftfy
+braceexpand
+webdataset
+wget
+h5py
+tqdm
+progressbar
+openpyxl

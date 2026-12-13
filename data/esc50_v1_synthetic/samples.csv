@@ -1,0 +1,141 @@
+﻿file,sample,mix_id,fold,A_percent,A_name,A_prompt,A_clip,B_percent,B_name,B_prompt,B_clip,mix_tir_db,output_sir_db,level_note
+mix_001/a100_b000.wav,a100_b000,mix_001,1,100,church_bells,Church bells ringing,1-56907-A-46.wav,0,chirping_birds,Birds chirping,1-38560-A-14.wav,5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_001/a090_b010.wav,a090_b010,mix_001,1,90,church_bells,Church bells ringing,1-56907-A-46.wav,10,chirping_birds,Birds chirping,1-38560-A-14.wav,5,24.1,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_001/a080_b020.wav,a080_b020,mix_001,1,80,church_bells,Church bells ringing,1-56907-A-46.wav,20,chirping_birds,Birds chirping,1-38560-A-14.wav,5,17.05,הפרדה טובה: דליפה מורגשת
+mix_001/a070_b030.wav,a070_b030,mix_001,1,70,church_bells,Church bells ringing,1-56907-A-46.wav,30,chirping_birds,Birds chirping,1-38560-A-14.wav,5,12.37,הפרדה בינונית
+mix_001/a050_b050.wav,a050_b050,mix_001,1,50,church_bells,Church bells ringing,1-56907-A-46.wav,50,chirping_birds,Birds chirping,1-38560-A-14.wav,5,5.01,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_001/a020_b080.wav,a020_b080,mix_001,1,20,church_bells,Church bells ringing,1-56907-A-46.wav,80,chirping_birds,Birds chirping,1-38560-A-14.wav,5,-7.03,כשל: בעיקר המקור הלא נכון
+mix_001/a000_b100.wav,a000_b100,mix_001,1,0,church_bells,Church bells ringing,1-56907-A-46.wav,100,chirping_birds,Birds chirping,1-38560-A-14.wav,5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_002/a100_b000.wav,a100_b000,mix_002,1,100,clock_alarm,An alarm clock ringing,1-72195-B-37.wav,0,dog,A dog barking,1-32318-A-0.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_002/a090_b010.wav,a090_b010,mix_002,1,90,clock_alarm,An alarm clock ringing,1-72195-B-37.wav,10,dog,A dog barking,1-32318-A-0.wav,-5,15.64,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_002/a080_b020.wav,a080_b020,mix_002,1,80,clock_alarm,An alarm clock ringing,1-72195-B-37.wav,20,dog,A dog barking,1-32318-A-0.wav,-5,8.59,הפרדה טובה: דליפה מורגשת
+mix_002/a070_b030.wav,a070_b030,mix_002,1,70,clock_alarm,An alarm clock ringing,1-72195-B-37.wav,30,dog,A dog barking,1-32318-A-0.wav,-5,3.91,הפרדה בינונית
+mix_002/a050_b050.wav,a050_b050,mix_002,1,50,clock_alarm,An alarm clock ringing,1-72195-B-37.wav,50,dog,A dog barking,1-32318-A-0.wav,-5,-3.45,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_002/a020_b080.wav,a020_b080,mix_002,1,20,clock_alarm,An alarm clock ringing,1-72195-B-37.wav,80,dog,A dog barking,1-32318-A-0.wav,-5,-15.49,כשל: בעיקר המקור הלא נכון
+mix_002/a000_b100.wav,a000_b100,mix_002,1,0,clock_alarm,An alarm clock ringing,1-72195-B-37.wav,100,dog,A dog barking,1-32318-A-0.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_003/a100_b000.wav,a100_b000,mix_003,1,100,siren,A siren wailing,1-76831-C-42.wav,0,crying_baby,A baby crying,1-187207-A-20.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_003/a090_b010.wav,a090_b010,mix_003,1,90,siren,A siren wailing,1-76831-C-42.wav,10,crying_baby,A baby crying,1-187207-A-20.wav,-5,15.33,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_003/a080_b020.wav,a080_b020,mix_003,1,80,siren,A siren wailing,1-76831-C-42.wav,20,crying_baby,A baby crying,1-187207-A-20.wav,-5,8.29,הפרדה טובה: דליפה מורגשת
+mix_003/a070_b030.wav,a070_b030,mix_003,1,70,siren,A siren wailing,1-76831-C-42.wav,30,crying_baby,A baby crying,1-187207-A-20.wav,-5,3.6,הפרדה בינונית
+mix_003/a050_b050.wav,a050_b050,mix_003,1,50,siren,A siren wailing,1-76831-C-42.wav,50,crying_baby,A baby crying,1-187207-A-20.wav,-5,-3.75,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_003/a020_b080.wav,a020_b080,mix_003,1,20,siren,A siren wailing,1-76831-C-42.wav,80,crying_baby,A baby crying,1-187207-A-20.wav,-5,-15.8,כשל: בעיקר המקור הלא נכון
+mix_003/a000_b100.wav,a000_b100,mix_003,1,0,siren,A siren wailing,1-76831-C-42.wav,100,crying_baby,A baby crying,1-187207-A-20.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_005/a100_b000.wav,a100_b000,mix_005,1,100,chirping_birds,Birds chirping,1-38559-A-14.wav,0,engine,An engine running,1-62565-A-44.wav,0,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_005/a090_b010.wav,a090_b010,mix_005,1,90,chirping_birds,Birds chirping,1-38559-A-14.wav,10,engine,An engine running,1-62565-A-44.wav,0,19.08,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_005/a080_b020.wav,a080_b020,mix_005,1,80,chirping_birds,Birds chirping,1-38559-A-14.wav,20,engine,An engine running,1-62565-A-44.wav,0,12.04,הפרדה טובה: דליפה מורגשת
+mix_005/a070_b030.wav,a070_b030,mix_005,1,70,chirping_birds,Birds chirping,1-38559-A-14.wav,30,engine,An engine running,1-62565-A-44.wav,0,7.36,הפרדה בינונית
+mix_005/a050_b050.wav,a050_b050,mix_005,1,50,chirping_birds,Birds chirping,1-38559-A-14.wav,50,engine,An engine running,1-62565-A-44.wav,0,-0.0,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_005/a020_b080.wav,a020_b080,mix_005,1,20,chirping_birds,Birds chirping,1-38559-A-14.wav,80,engine,An engine running,1-62565-A-44.wav,0,-12.04,כשל: בעיקר המקור הלא נכון
+mix_005/a000_b100.wav,a000_b100,mix_005,1,0,chirping_birds,Birds chirping,1-38559-A-14.wav,100,engine,An engine running,1-62565-A-44.wav,0,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_021/a100_b000.wav,a100_b000,mix_021,2,100,rain,Rain falling,2-87781-A-10.wav,0,clock_alarm,An alarm clock ringing,2-102435-A-37.wav,0,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_021/a090_b010.wav,a090_b010,mix_021,2,90,rain,Rain falling,2-87781-A-10.wav,10,clock_alarm,An alarm clock ringing,2-102435-A-37.wav,0,22.07,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_021/a080_b020.wav,a080_b020,mix_021,2,80,rain,Rain falling,2-87781-A-10.wav,20,clock_alarm,An alarm clock ringing,2-102435-A-37.wav,0,15.03,הפרדה טובה: דליפה מורגשת
+mix_021/a070_b030.wav,a070_b030,mix_021,2,70,rain,Rain falling,2-87781-A-10.wav,30,clock_alarm,An alarm clock ringing,2-102435-A-37.wav,0,10.35,הפרדה בינונית
+mix_021/a050_b050.wav,a050_b050,mix_021,2,50,rain,Rain falling,2-87781-A-10.wav,50,clock_alarm,An alarm clock ringing,2-102435-A-37.wav,0,2.99,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_021/a020_b080.wav,a020_b080,mix_021,2,20,rain,Rain falling,2-87781-A-10.wav,80,clock_alarm,An alarm clock ringing,2-102435-A-37.wav,0,-9.06,כשל: בעיקר המקור הלא נכון
+mix_021/a000_b100.wav,a000_b100,mix_021,2,0,rain,Rain falling,2-87781-A-10.wav,100,clock_alarm,An alarm clock ringing,2-102435-A-37.wav,0,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_023/a100_b000.wav,a100_b000,mix_023,2,100,dog,A dog barking,2-118072-A-0.wav,0,engine,An engine running,2-106486-A-44.wav,5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_023/a090_b010.wav,a090_b010,mix_023,2,90,dog,A dog barking,2-118072-A-0.wav,10,engine,An engine running,2-106486-A-44.wav,5,17.26,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_023/a080_b020.wav,a080_b020,mix_023,2,80,dog,A dog barking,2-118072-A-0.wav,20,engine,An engine running,2-106486-A-44.wav,5,10.22,הפרדה טובה: דליפה מורגשת
+mix_023/a070_b030.wav,a070_b030,mix_023,2,70,dog,A dog barking,2-118072-A-0.wav,30,engine,An engine running,2-106486-A-44.wav,5,5.54,הפרדה בינונית
+mix_023/a050_b050.wav,a050_b050,mix_023,2,50,dog,A dog barking,2-118072-A-0.wav,50,engine,An engine running,2-106486-A-44.wav,5,-1.82,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_023/a020_b080.wav,a020_b080,mix_023,2,20,dog,A dog barking,2-118072-A-0.wav,80,engine,An engine running,2-106486-A-44.wav,5,-13.86,כשל: בעיקר המקור הלא נכון
+mix_023/a000_b100.wav,a000_b100,mix_023,2,0,dog,A dog barking,2-118072-A-0.wav,100,engine,An engine running,2-106486-A-44.wav,5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_025/a100_b000.wav,a100_b000,mix_025,2,100,cat,A cat meowing,2-83934-A-5.wav,0,engine,An engine running,2-106015-A-44.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_025/a090_b010.wav,a090_b010,mix_025,2,90,cat,A cat meowing,2-83934-A-5.wav,10,engine,An engine running,2-106015-A-44.wav,-5,14.09,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_025/a080_b020.wav,a080_b020,mix_025,2,80,cat,A cat meowing,2-83934-A-5.wav,20,engine,An engine running,2-106015-A-44.wav,-5,7.05,הפרדה טובה: דליפה מורגשת
+mix_025/a070_b030.wav,a070_b030,mix_025,2,70,cat,A cat meowing,2-83934-A-5.wav,30,engine,An engine running,2-106015-A-44.wav,-5,2.37,הפרדה בינונית
+mix_025/a050_b050.wav,a050_b050,mix_025,2,50,cat,A cat meowing,2-83934-A-5.wav,50,engine,An engine running,2-106015-A-44.wav,-5,-4.99,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_025/a020_b080.wav,a020_b080,mix_025,2,20,cat,A cat meowing,2-83934-A-5.wav,80,engine,An engine running,2-106015-A-44.wav,-5,-17.03,כשל: בעיקר המקור הלא נכון
+mix_025/a000_b100.wav,a000_b100,mix_025,2,0,cat,A cat meowing,2-83934-A-5.wav,100,engine,An engine running,2-106015-A-44.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_027/a100_b000.wav,a100_b000,mix_027,2,100,laughing,People laughing,2-109759-A-26.wav,0,church_bells,Church bells ringing,2-61618-A-46.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_027/a090_b010.wav,a090_b010,mix_027,2,90,laughing,People laughing,2-109759-A-26.wav,10,church_bells,Church bells ringing,2-61618-A-46.wav,-5,11.56,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_027/a080_b020.wav,a080_b020,mix_027,2,80,laughing,People laughing,2-109759-A-26.wav,20,church_bells,Church bells ringing,2-61618-A-46.wav,-5,4.51,הפרדה טובה: דליפה מורגשת
+mix_027/a070_b030.wav,a070_b030,mix_027,2,70,laughing,People laughing,2-109759-A-26.wav,30,church_bells,Church bells ringing,2-61618-A-46.wav,-5,-0.17,הפרדה בינונית
+mix_027/a050_b050.wav,a050_b050,mix_027,2,50,laughing,People laughing,2-109759-A-26.wav,50,church_bells,Church bells ringing,2-61618-A-46.wav,-5,-7.53,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_027/a020_b080.wav,a020_b080,mix_027,2,20,laughing,People laughing,2-109759-A-26.wav,80,church_bells,Church bells ringing,2-61618-A-46.wav,-5,-19.57,כשל: בעיקר המקור הלא נכון
+mix_027/a000_b100.wav,a000_b100,mix_027,2,0,laughing,People laughing,2-109759-A-26.wav,100,church_bells,Church bells ringing,2-61618-A-46.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_041/a100_b000.wav,a100_b000,mix_041,3,100,crying_baby,A baby crying,3-152007-A-20.wav,0,laughing,People laughing,3-110536-A-26.wav,0,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_041/a090_b010.wav,a090_b010,mix_041,3,90,crying_baby,A baby crying,3-152007-A-20.wav,10,laughing,People laughing,3-110536-A-26.wav,0,24.11,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_041/a080_b020.wav,a080_b020,mix_041,3,80,crying_baby,A baby crying,3-152007-A-20.wav,20,laughing,People laughing,3-110536-A-26.wav,0,17.06,הפרדה טובה: דליפה מורגשת
+mix_041/a070_b030.wav,a070_b030,mix_041,3,70,crying_baby,A baby crying,3-152007-A-20.wav,30,laughing,People laughing,3-110536-A-26.wav,0,12.38,הפרדה בינונית
+mix_041/a050_b050.wav,a050_b050,mix_041,3,50,crying_baby,A baby crying,3-152007-A-20.wav,50,laughing,People laughing,3-110536-A-26.wav,0,5.02,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_041/a020_b080.wav,a020_b080,mix_041,3,20,crying_baby,A baby crying,3-152007-A-20.wav,80,laughing,People laughing,3-110536-A-26.wav,0,-7.02,כשל: בעיקר המקור הלא נכון
+mix_041/a000_b100.wav,a000_b100,mix_041,3,0,crying_baby,A baby crying,3-152007-A-20.wav,100,laughing,People laughing,3-110536-A-26.wav,0,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_042/a100_b000.wav,a100_b000,mix_042,3,100,laughing,People laughing,3-126113-A-26.wav,0,rain,Rain falling,3-157487-A-10.wav,5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_042/a090_b010.wav,a090_b010,mix_042,3,90,laughing,People laughing,3-126113-A-26.wav,10,rain,Rain falling,3-157487-A-10.wav,5,23.14,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_042/a080_b020.wav,a080_b020,mix_042,3,80,laughing,People laughing,3-126113-A-26.wav,20,rain,Rain falling,3-157487-A-10.wav,5,16.1,הפרדה טובה: דליפה מורגשת
+mix_042/a070_b030.wav,a070_b030,mix_042,3,70,laughing,People laughing,3-126113-A-26.wav,30,rain,Rain falling,3-157487-A-10.wav,5,11.42,הפרדה בינונית
+mix_042/a050_b050.wav,a050_b050,mix_042,3,50,laughing,People laughing,3-126113-A-26.wav,50,rain,Rain falling,3-157487-A-10.wav,5,4.06,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_042/a020_b080.wav,a020_b080,mix_042,3,20,laughing,People laughing,3-126113-A-26.wav,80,rain,Rain falling,3-157487-A-10.wav,5,-7.98,כשל: בעיקר המקור הלא נכון
+mix_042/a000_b100.wav,a000_b100,mix_042,3,0,laughing,People laughing,3-126113-A-26.wav,100,rain,Rain falling,3-157487-A-10.wav,5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_044/a100_b000.wav,a100_b000,mix_044,3,100,clock_alarm,An alarm clock ringing,3-139958-A-37.wav,0,chirping_birds,Birds chirping,3-155578-A-14.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_044/a090_b010.wav,a090_b010,mix_044,3,90,clock_alarm,An alarm clock ringing,3-139958-A-37.wav,10,chirping_birds,Birds chirping,3-155578-A-14.wav,-5,11.13,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_044/a080_b020.wav,a080_b020,mix_044,3,80,clock_alarm,An alarm clock ringing,3-139958-A-37.wav,20,chirping_birds,Birds chirping,3-155578-A-14.wav,-5,4.09,הפרדה טובה: דליפה מורגשת
+mix_044/a070_b030.wav,a070_b030,mix_044,3,70,clock_alarm,An alarm clock ringing,3-139958-A-37.wav,30,chirping_birds,Birds chirping,3-155578-A-14.wav,-5,-0.59,הפרדה בינונית
+mix_044/a050_b050.wav,a050_b050,mix_044,3,50,clock_alarm,An alarm clock ringing,3-139958-A-37.wav,50,chirping_birds,Birds chirping,3-155578-A-14.wav,-5,-7.95,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_044/a020_b080.wav,a020_b080,mix_044,3,20,clock_alarm,An alarm clock ringing,3-139958-A-37.wav,80,chirping_birds,Birds chirping,3-155578-A-14.wav,-5,-19.99,כשל: בעיקר המקור הלא נכון
+mix_044/a000_b100.wav,a000_b100,mix_044,3,0,clock_alarm,An alarm clock ringing,3-139958-A-37.wav,100,chirping_birds,Birds chirping,3-155578-A-14.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_046/a100_b000.wav,a100_b000,mix_046,3,100,car_horn,A car horn honking,3-243726-A-43.wav,0,church_bells,Church bells ringing,3-98869-A-46.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_046/a090_b010.wav,a090_b010,mix_046,3,90,car_horn,A car horn honking,3-243726-A-43.wav,10,church_bells,Church bells ringing,3-98869-A-46.wav,-5,14.08,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_046/a080_b020.wav,a080_b020,mix_046,3,80,car_horn,A car horn honking,3-243726-A-43.wav,20,church_bells,Church bells ringing,3-98869-A-46.wav,-5,7.04,הפרדה טובה: דליפה מורגשת
+mix_046/a070_b030.wav,a070_b030,mix_046,3,70,car_horn,A car horn honking,3-243726-A-43.wav,30,church_bells,Church bells ringing,3-98869-A-46.wav,-5,2.36,הפרדה בינונית
+mix_046/a050_b050.wav,a050_b050,mix_046,3,50,car_horn,A car horn honking,3-243726-A-43.wav,50,church_bells,Church bells ringing,3-98869-A-46.wav,-5,-5.0,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_046/a020_b080.wav,a020_b080,mix_046,3,20,car_horn,A car horn honking,3-243726-A-43.wav,80,church_bells,Church bells ringing,3-98869-A-46.wav,-5,-17.04,כשל: בעיקר המקור הלא נכון
+mix_046/a000_b100.wav,a000_b100,mix_046,3,0,car_horn,A car horn honking,3-243726-A-43.wav,100,church_bells,Church bells ringing,3-98869-A-46.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_061/a100_b000.wav,a100_b000,mix_061,4,100,car_horn,A car horn honking,4-175855-A-43.wav,0,rooster,A rooster crowing,4-164064-C-1.wav,0,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_061/a090_b010.wav,a090_b010,mix_061,4,90,car_horn,A car horn honking,4-175855-A-43.wav,10,rooster,A rooster crowing,4-164064-C-1.wav,0,20.97,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_061/a080_b020.wav,a080_b020,mix_061,4,80,car_horn,A car horn honking,4-175855-A-43.wav,20,rooster,A rooster crowing,4-164064-C-1.wav,0,13.92,הפרדה טובה: דליפה מורגשת
+mix_061/a070_b030.wav,a070_b030,mix_061,4,70,car_horn,A car horn honking,4-175855-A-43.wav,30,rooster,A rooster crowing,4-164064-C-1.wav,0,9.24,הפרדה בינונית
+mix_061/a050_b050.wav,a050_b050,mix_061,4,50,car_horn,A car horn honking,4-175855-A-43.wav,50,rooster,A rooster crowing,4-164064-C-1.wav,0,1.88,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_061/a020_b080.wav,a020_b080,mix_061,4,20,car_horn,A car horn honking,4-175855-A-43.wav,80,rooster,A rooster crowing,4-164064-C-1.wav,0,-10.16,כשל: בעיקר המקור הלא נכון
+mix_061/a000_b100.wav,a000_b100,mix_061,4,0,car_horn,A car horn honking,4-175855-A-43.wav,100,rooster,A rooster crowing,4-164064-C-1.wav,0,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_063/a100_b000.wav,a100_b000,mix_063,4,100,rain,Rain falling,4-181286-A-10.wav,0,laughing,People laughing,4-132810-A-26.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_063/a090_b010.wav,a090_b010,mix_063,4,90,rain,Rain falling,4-181286-A-10.wav,10,laughing,People laughing,4-132810-A-26.wav,-5,17.26,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_063/a080_b020.wav,a080_b020,mix_063,4,80,rain,Rain falling,4-181286-A-10.wav,20,laughing,People laughing,4-132810-A-26.wav,-5,10.22,הפרדה טובה: דליפה מורגשת
+mix_063/a070_b030.wav,a070_b030,mix_063,4,70,rain,Rain falling,4-181286-A-10.wav,30,laughing,People laughing,4-132810-A-26.wav,-5,5.54,הפרדה בינונית
+mix_063/a050_b050.wav,a050_b050,mix_063,4,50,rain,Rain falling,4-181286-A-10.wav,50,laughing,People laughing,4-132810-A-26.wav,-5,-1.82,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_063/a020_b080.wav,a020_b080,mix_063,4,20,rain,Rain falling,4-181286-A-10.wav,80,laughing,People laughing,4-132810-A-26.wav,-5,-13.86,כשל: בעיקר המקור הלא נכון
+mix_063/a000_b100.wav,a000_b100,mix_063,4,0,rain,Rain falling,4-181286-A-10.wav,100,laughing,People laughing,4-132810-A-26.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_064/a100_b000.wav,a100_b000,mix_064,4,100,engine,An engine running,4-201988-A-44.wav,0,crying_baby,A baby crying,4-185575-B-20.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_064/a090_b010.wav,a090_b010,mix_064,4,90,engine,An engine running,4-201988-A-44.wav,10,crying_baby,A baby crying,4-185575-B-20.wav,-5,14.67,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_064/a080_b020.wav,a080_b020,mix_064,4,80,engine,An engine running,4-201988-A-44.wav,20,crying_baby,A baby crying,4-185575-B-20.wav,-5,7.63,הפרדה טובה: דליפה מורגשת
+mix_064/a070_b030.wav,a070_b030,mix_064,4,70,engine,An engine running,4-201988-A-44.wav,30,crying_baby,A baby crying,4-185575-B-20.wav,-5,2.94,הפרדה בינונית
+mix_064/a050_b050.wav,a050_b050,mix_064,4,50,engine,An engine running,4-201988-A-44.wav,50,crying_baby,A baby crying,4-185575-B-20.wav,-5,-4.42,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_064/a020_b080.wav,a020_b080,mix_064,4,20,engine,An engine running,4-201988-A-44.wav,80,crying_baby,A baby crying,4-185575-B-20.wav,-5,-16.46,כשל: בעיקר המקור הלא נכון
+mix_064/a000_b100.wav,a000_b100,mix_064,4,0,engine,An engine running,4-201988-A-44.wav,100,crying_baby,A baby crying,4-185575-B-20.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_065/a100_b000.wav,a100_b000,mix_065,4,100,dog,A dog barking,4-207124-A-0.wav,0,car_horn,A car horn honking,4-178402-A-43.wav,5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_065/a090_b010.wav,a090_b010,mix_065,4,90,dog,A dog barking,4-207124-A-0.wav,10,car_horn,A car horn honking,4-178402-A-43.wav,5,25.59,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_065/a080_b020.wav,a080_b020,mix_065,4,80,dog,A dog barking,4-207124-A-0.wav,20,car_horn,A car horn honking,4-178402-A-43.wav,5,18.55,הפרדה טובה: דליפה מורגשת
+mix_065/a070_b030.wav,a070_b030,mix_065,4,70,dog,A dog barking,4-207124-A-0.wav,30,car_horn,A car horn honking,4-178402-A-43.wav,5,13.87,הפרדה בינונית
+mix_065/a050_b050.wav,a050_b050,mix_065,4,50,dog,A dog barking,4-207124-A-0.wav,50,car_horn,A car horn honking,4-178402-A-43.wav,5,6.51,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_065/a020_b080.wav,a020_b080,mix_065,4,20,dog,A dog barking,4-207124-A-0.wav,80,car_horn,A car horn honking,4-178402-A-43.wav,5,-5.53,כשל: בעיקר המקור הלא נכון
+mix_065/a000_b100.wav,a000_b100,mix_065,4,0,dog,A dog barking,4-207124-A-0.wav,100,car_horn,A car horn honking,4-178402-A-43.wav,5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_081/a100_b000.wav,a100_b000,mix_081,5,100,rooster,A rooster crowing,5-200334-A-1.wav,0,clock_alarm,An alarm clock ringing,5-223176-A-37.wav,0,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_081/a090_b010.wav,a090_b010,mix_081,5,90,rooster,A rooster crowing,5-200334-A-1.wav,10,clock_alarm,An alarm clock ringing,5-223176-A-37.wav,0,17.09,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_081/a080_b020.wav,a080_b020,mix_081,5,80,rooster,A rooster crowing,5-200334-A-1.wav,20,clock_alarm,An alarm clock ringing,5-223176-A-37.wav,0,10.05,הפרדה טובה: דליפה מורגשת
+mix_081/a070_b030.wav,a070_b030,mix_081,5,70,rooster,A rooster crowing,5-200334-A-1.wav,30,clock_alarm,An alarm clock ringing,5-223176-A-37.wav,0,5.37,הפרדה בינונית
+mix_081/a050_b050.wav,a050_b050,mix_081,5,50,rooster,A rooster crowing,5-200334-A-1.wav,50,clock_alarm,An alarm clock ringing,5-223176-A-37.wav,0,-1.99,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_081/a020_b080.wav,a020_b080,mix_081,5,20,rooster,A rooster crowing,5-200334-A-1.wav,80,clock_alarm,An alarm clock ringing,5-223176-A-37.wav,0,-14.03,כשל: בעיקר המקור הלא נכון
+mix_081/a000_b100.wav,a000_b100,mix_081,5,0,rooster,A rooster crowing,5-200334-A-1.wav,100,clock_alarm,An alarm clock ringing,5-223176-A-37.wav,0,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_082/a100_b000.wav,a100_b000,mix_082,5,100,cat,A cat meowing,5-214759-A-5.wav,0,siren,A siren wailing,5-160551-A-42.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_082/a090_b010.wav,a090_b010,mix_082,5,90,cat,A cat meowing,5-214759-A-5.wav,10,siren,A siren wailing,5-160551-A-42.wav,-5,9.15,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_082/a080_b020.wav,a080_b020,mix_082,5,80,cat,A cat meowing,5-214759-A-5.wav,20,siren,A siren wailing,5-160551-A-42.wav,-5,2.1,הפרדה טובה: דליפה מורגשת
+mix_082/a070_b030.wav,a070_b030,mix_082,5,70,cat,A cat meowing,5-214759-A-5.wav,30,siren,A siren wailing,5-160551-A-42.wav,-5,-2.58,הפרדה בינונית
+mix_082/a050_b050.wav,a050_b050,mix_082,5,50,cat,A cat meowing,5-214759-A-5.wav,50,siren,A siren wailing,5-160551-A-42.wav,-5,-9.94,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_082/a020_b080.wav,a020_b080,mix_082,5,20,cat,A cat meowing,5-214759-A-5.wav,80,siren,A siren wailing,5-160551-A-42.wav,-5,-21.98,כשל: בעיקר המקור הלא נכון
+mix_082/a000_b100.wav,a000_b100,mix_082,5,0,cat,A cat meowing,5-214759-A-5.wav,100,siren,A siren wailing,5-160551-A-42.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_083/a100_b000.wav,a100_b000,mix_083,5,100,crying_baby,A baby crying,5-198411-B-20.wav,0,cat,A cat meowing,5-172639-A-5.wav,-5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_083/a090_b010.wav,a090_b010,mix_083,5,90,crying_baby,A baby crying,5-198411-B-20.wav,10,cat,A cat meowing,5-172639-A-5.wav,-5,16.15,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_083/a080_b020.wav,a080_b020,mix_083,5,80,crying_baby,A baby crying,5-198411-B-20.wav,20,cat,A cat meowing,5-172639-A-5.wav,-5,9.11,הפרדה טובה: דליפה מורגשת
+mix_083/a070_b030.wav,a070_b030,mix_083,5,70,crying_baby,A baby crying,5-198411-B-20.wav,30,cat,A cat meowing,5-172639-A-5.wav,-5,4.43,הפרדה בינונית
+mix_083/a050_b050.wav,a050_b050,mix_083,5,50,crying_baby,A baby crying,5-198411-B-20.wav,50,cat,A cat meowing,5-172639-A-5.wav,-5,-2.93,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_083/a020_b080.wav,a020_b080,mix_083,5,20,crying_baby,A baby crying,5-198411-B-20.wav,80,cat,A cat meowing,5-172639-A-5.wav,-5,-14.97,כשל: בעיקר המקור הלא נכון
+mix_083/a000_b100.wav,a000_b100,mix_083,5,0,crying_baby,A baby crying,5-198411-B-20.wav,100,cat,A cat meowing,5-172639-A-5.wav,-5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
+mix_090/a100_b000.wav,a100_b000,mix_090,5,100,rain,Rain falling,5-195710-A-10.wav,0,car_horn,A car horn honking,5-179865-A-43.wav,5,inf,הפרדה מושלמת: רק המקור הרצוי (תקרת המדדים)
+mix_090/a090_b010.wav,a090_b010,mix_090,5,90,rain,Rain falling,5-195710-A-10.wav,10,car_horn,A car horn honking,5-179865-A-43.wav,5,27.09,הפרדה טובה מאוד: דליפה קלה של המפריע
+mix_090/a080_b020.wav,a080_b020,mix_090,5,80,rain,Rain falling,5-195710-A-10.wav,20,car_horn,A car horn honking,5-179865-A-43.wav,5,20.04,הפרדה טובה: דליפה מורגשת
+mix_090/a070_b030.wav,a070_b030,mix_090,5,70,rain,Rain falling,5-195710-A-10.wav,30,car_horn,A car horn honking,5-179865-A-43.wav,5,15.36,הפרדה בינונית
+mix_090/a050_b050.wav,a050_b050,mix_090,5,50,rain,Rain falling,5-195710-A-10.wav,50,car_horn,A car horn honking,5-179865-A-43.wav,5,8.0,אין הפרדה: זה המיקס עצמו (בחצי עוצמה)
+mix_090/a020_b080.wav,a020_b080,mix_090,5,20,rain,Rain falling,5-195710-A-10.wav,80,car_horn,A car horn honking,5-179865-A-43.wav,5,-4.04,כשל: בעיקר המקור הלא נכון
+mix_090/a000_b100.wav,a000_b100,mix_090,5,0,rain,Rain falling,5-195710-A-10.wav,100,car_horn,A car horn honking,5-179865-A-43.wav,5,-inf,כשל מלא: רק המקור הלא נכון (רצפת המדדים)
