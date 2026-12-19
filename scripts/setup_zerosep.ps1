@@ -13,8 +13,12 @@ $ZeroSepCommit = "edda4baa37feeeed9f8fdf5ed4b1902d2c30c427"   # the commit of th
 
 function Step($n, $text) { Write-Host ""; Write-Host "[$n/7] $text" -ForegroundColor Cyan }
 # Simple function on purpose: $args passes "-m", "--quiet" etc. through to the program unchanged.
+# (Arguments are passed as an array: with a single argument "$exe, $rest = $args" would make $rest a
+#  string, and splatting a string passes only its first character.)
 function Run {
-    $exe, $rest = $args
+    $exe = $args[0]
+    $rest = @()
+    if ($args.Count -gt 1) { $rest = @($args[1..($args.Count - 1)]) }
     & $exe @rest
     if ($LASTEXITCODE -ne 0) { throw "Command failed (exit $LASTEXITCODE): $($args -join ' ')" }
 }
