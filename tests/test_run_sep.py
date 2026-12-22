@@ -72,6 +72,30 @@ def test_dry_run():
         assert not list(Path(d).iterdir())    # a dry run writes nothing
 
 
+def test_convergence_plan():
+    rows = rs.select(rs.read_meta(DATA), ids=["mix_001"])
+    with tempfile.TemporaryDirectory() as d:
+        n = sf.info(str(DATA / "mixtures" / "mix_001" / "mix.wav")).frames
+        rs.write_wav(rs.out_file(d, "mix_001", 10, 0), np.zeros(n), n)
+        assert rs.plan(rows, DATA, d, [10], [0])[1] == 1                    # done without --convergence
+        assert rs.plan(rows, DATA, d, [10], [0], convergence=True)[1] == 0  # not done: no convergence row
+        rs.append_convergence(d, dict(mix_id="mix_001", steps=10, seed=0, d50=0.5, d75=0.2, d90=0.1, curve="1;0.5"))
+        assert rs.plan(rows, DATA, d, [10], [0], convergence=True)[1] == 1
+
+
+def test_convergence_from():
+    try:
+        import torch
+    except ImportError:
+        print("  (torch not installed: skipped)")
+        return
+    final = torch.ones(1, 8, 4, 4)
+    preds = [final * (1 + 1.0 / (k + 1)) for k in range(20)]   # approaches the final latent
+    c = rs.convergence_from(preds, final)
+    assert c["d50"] > c["d75"] > c["d90"] > 0
+    assert abs(c["d50"] - 1 / 10) < 1e-6 and len(c["curve"].split(";")) == 20
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

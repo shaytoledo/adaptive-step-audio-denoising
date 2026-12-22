@@ -64,3 +64,17 @@ With `--ids mix_001 --seeds 0`, the scores should be close to the pilot run on a
 | 30 | 0.5150 | 0.9065 | 3.1113 | 0.3013 | 3.58 |
 | 40 | 0.4769 | 0.9351 | 3.0010 | 0.2896 | 4.39 |
 | 50 | 0.4757 | 0.9265 | 2.9919 | 0.2932 | 5.27 |
+
+## Analysis and controller signals
+
+```
+.venv-zs\Scripts\python.exe scripts\extra_signals.py  --outputs outputs\esc50_v1      # ~5 min, CLAP only
+.venv-zs\Scripts\python.exe scripts\run_sep.py --outputs outputs\esc50_v1_conv --steps 10 20 --seeds 0 1 2 --convergence   # ~20 min
+.venv-zs\Scripts\python.exe scripts\analyze_results.py --outputs outputs\esc50_v1 --convergence-from outputs\esc50_v1_conv
+```
+- `extra_signals.py` adds reference-free signals to every existing output: `open_margin` (target prompt vs the best of the
+  other 49 ESC-50 prompts, no interferer label needed), `target_rank`, `sim_to_mix` (CLAP similarity to the mixture).
+- `--convergence` logs how far the model's x0 prediction at 50/75/90 % of the separation trajectory is from the final
+  latent (`convergence.csv`). With the same seeds the separated files are identical to the main run.
+- `analyze_results.py` prints every budget vs 50 steps, the TIR breakdown, which signals tell clean from mixture, which
+  predict the gain of rerunning at 50, and the controller under leave-one-fold-out validation; writes `metrics/analysis.xlsx`.

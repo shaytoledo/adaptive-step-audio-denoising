@@ -13,11 +13,18 @@ with torch.cuda.synchronize() around it. It excludes loading the model, reading 
 writing it. Each step budget is warmed up once before it is timed.
 A finished, valid output is skipped, so an interrupted run continues where it stopped.
 
+--convergence also logs, for every run, how far the model's prediction of the final latent at
+50 %, 75 % and 90 % of the reverse (separation) trajectory still is from the final latent
+(relative L2 distance) to <outputs>/convergence.csv. Small = the trajectory had settled, so more
+steps are unlikely to change the result: a candidate controller signal that costs no extra steps.
+With --convergence a run counts as done only when its convergence row exists too.
+
 Usage (from the repo root, with the ZeroSep environment, see docs/RUN_ZEROSEP.md):
     python scripts/run_sep.py --dry-run --limit 3
     python scripts/run_sep.py --outputs outputs/pilot --ids mix_001 --steps 10 20 30 40 50 --seeds 0
     python scripts/run_sep.py --outputs outputs/esc50_v1 --steps 10 20 30 40 50 --seeds 0 1 2
     python scripts/run_sep.py --outputs outputs/esc50_v1 --split validation
+    python scripts/run_sep.py --outputs outputs/esc50_v1_conv --steps 10 20 --seeds 0 1 2 --convergence
 """
 import argparse
 import csv
@@ -38,6 +45,39 @@ SR = 16000
 MODEL = "cvssp/audioldm-s-full-v2"
 RUN_FIELDS = ["mix_id", "steps", "seed", "output_path", "runtime_s", "gpu", "timestamp", "model", "mode",
               "prompt_target", "source_prompt", "status", "error"]
+CONV_FIELDS = ["mix_id", "steps", "seed", "d50", "d75", "d90", "curve"]
+CONV_AT = {"d50": 0.50, "d75": 0.75, "d90": 0.90}
+
+
+def convergence_from(x0_preds, final):
+    """Relative L2 distance of each step's x0 prediction from the final latent (numpy floats).
+    Returns dict with d50/d75/d90 (distance at that fraction of the steps) and the whole curve."""
+    import numpy as _np
+    f = final.reshape(-1).double()
+    nf = float(f.norm()) + 1e-12
+    curve = [float((p.reshape(-1).double() - f).norm()) / nf for p in x0_preds]
+    n = len(curve)
+    out = {k: (curve[min(n - 1, max(0, int(round(frac * n)) - 1))] if n else _np.nan) for k, frac in CONV_AT.items()}
+    out["curve"] = ";".join(f"{c:.4f}" for c in curve)
+    return out
+
+
+def done_convergence(outputs):
+    p = Path(outputs) / "convergence.csv"
+    if not p.exists():
+        return set()
+    with open(p, newline="", encoding="utf-8") as f:
+        return {(r["mix_id"], int(r["steps"]), int(r["seed"])) for r in csv.DictReader(f)}
+
+
+def append_convergence(outputs, row):
+    p = Path(outputs) / "convergence.csv"
+    new = not p.exists()
+    with open(p, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=CONV_FIELDS)
+        if new:
+            w.writeheader()
+        w.writerow({k: row.get(k, "") for k in CONV_FIELDS})
 
 
 # ---------------------------------------------------------------- dataset and files (no torch needed)
@@ -111,15 +151,19 @@ def append_run(outputs, row):
         w.writerow({k: row.get(k, "") for k in RUN_FIELDS})
 
 
-def plan(rows, dataset, outputs, steps_list, seeds):
-    """All (steps, row, seed) runs in execution order, and which of them are already done."""
+def plan(rows, dataset, outputs, steps_list, seeds, convergence=False):
+    """All (steps, row, seed) runs in execution order, and which of them are already done.
+    With convergence=True a run is done only if its convergence row exists as well."""
     jobs, done = [], 0
+    have_conv = done_convergence(outputs) if convergence else None
     for steps in steps_list:
         for r in rows:
             mix = Path(dataset) / "mixtures" / r["mix_id"] / "mix.wav"
             n = sf.info(str(mix)).frames
             for seed in seeds:
                 ok = valid_output(out_file(outputs, r["mix_id"], steps, seed), n)
+                if convergence:
+                    ok = ok and (r["mix_id"], steps, seed) in have_conv
                 done += ok
                 jobs.append(dict(steps=steps, row=r, seed=seed, mix=mix, n=n, done=ok))
     return jobs, done
@@ -151,6 +195,27 @@ class ZeroSep:
         self.ldm = load_model(model, self.device, 50)
         self.fn_stft = self.ldm.get_fn_STFT()
         self.steps = 50
+        self.track = False
+        self._x0 = []
+
+    def enable_convergence(self):
+        """Record the model's x0 prediction at every reverse step (wraps ZeroSep's step function,
+        mirroring its own formula; the step itself is unchanged)."""
+        orig = self.ldm.reverse_step_with_custom_noise
+        sched = self.ldm.model.scheduler
+
+        def hooked(model_output, timestep, sample, *a, **kw):
+            if self.track:
+                ap = sched.alphas_cumprod[timestep].to(sample.device, sample.dtype)
+                if sched.config.prediction_type == "v_prediction":
+                    x0 = ap ** 0.5 * sample - (1 - ap) ** 0.5 * model_output
+                else:
+                    x0 = (sample - (1 - ap) ** 0.5 * model_output) / ap ** 0.5
+                self._x0.append(x0.detach().float().clone())
+            return orig(model_output, timestep, sample, *a, **kw)
+
+        self.ldm.reverse_step_with_custom_noise = hooked
+        self.track = True
 
     def set_steps(self, steps):
         self.ldm.model.scheduler.set_timesteps(steps, device=self.device)
@@ -161,10 +226,11 @@ class ZeroSep:
             self.torch.cuda.synchronize()
 
     def separate(self, wav_path, prompt, seed):
-        """Returns (waveform as float32 numpy, inference seconds)."""
+        """Returns (waveform as float32 numpy, inference seconds, convergence dict or None)."""
         torch = self.torch
         self._seed(seed, extreme=False)
         x0, _, duration = self._load(str(wav_path), self.fn_stft, device=self.device, stft=True, model_sr=self.ldm.get_sr())
+        self._x0 = []
         self._sync()
         t0 = time.perf_counter()
         with torch.inference_mode():
@@ -183,7 +249,9 @@ class ZeroSep:
             audio = self.ldm.decode_to_mel(x_dec)
         self._sync()
         dt = time.perf_counter() - t0
-        return audio.detach().float().cpu().numpy().reshape(-1), dt
+        conv = convergence_from(self._x0, w0_sep.detach().float()) if self.track and self._x0 else None
+        self._x0 = []
+        return audio.detach().float().cpu().numpy().reshape(-1), dt, conv
 
 
 def write_environment(outputs, zerosep_dir, args):
@@ -224,13 +292,15 @@ def main(argv=None):
     ap.add_argument("--device", type=int, default=0, help="GPU number")
     ap.add_argument("--guidance", type=float, default=1.0, help="classifier-free guidance (paper default 1.0)")
     ap.add_argument("--no-warmup", action="store_true", help="do not warm up each step budget before timing")
+    ap.add_argument("--convergence", action="store_true",
+                    help="also log trajectory convergence (d50/d75/d90) to <outputs>/convergence.csv")
     ap.add_argument("--dry-run", action="store_true", help="only list what would run; does not load the model")
     args = ap.parse_args(argv)
 
     rows = select(read_meta(args.dataset), args.ids, args.split, args.limit)
     if not rows:
         raise SystemExit("No mixtures selected.")
-    jobs, done = plan(rows, args.dataset, args.outputs, args.steps, args.seeds)
+    jobs, done = plan(rows, args.dataset, args.outputs, args.steps, args.seeds, args.convergence)
     todo = [j for j in jobs if not j["done"]]
     print(f"{len(rows)} mixtures x {len(args.steps)} step budgets x {len(args.seeds)} seeds = {len(jobs)} runs "
           f"({done} already done, {len(todo)} to run) -> {args.outputs}")
@@ -250,6 +320,9 @@ def main(argv=None):
     t_load = time.perf_counter()
     zs = ZeroSep(args.zerosep, device=args.device, guidance=args.guidance)
     print(f"Model ready on {zs.gpu} in {time.perf_counter() - t_load:.0f} s")
+    if args.convergence:
+        zs.enable_convergence()
+        print("Logging trajectory convergence to", Path(args.outputs) / "convergence.csv")
 
     t_start, n_done, n_err, spent = time.perf_counter(), 0, 0, 0.0
     for steps in args.steps:
@@ -267,8 +340,10 @@ def main(argv=None):
                        prompt_target=r["prompt_target"], source_prompt=zs.source_prompt)
             t_wall = time.perf_counter()
             try:
-                y, dt = zs.separate(j["mix"], r["prompt_target"], seed)
+                y, dt, conv = zs.separate(j["mix"], r["prompt_target"], seed)
                 clipped = write_wav(path, y, j["n"])
+                if conv is not None:
+                    append_convergence(args.outputs, dict(mix_id=r["mix_id"], steps=steps, seed=seed, **conv))
                 if not valid_output(path, j["n"]):
                     raise RuntimeError("written file failed the format check")
                 rec.update(runtime_s=f"{dt:.6f}", status="ok", error="clipped" if clipped else "")
