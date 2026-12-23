@@ -78,3 +78,16 @@ With `--ids mix_001 --seeds 0`, the scores should be close to the pilot run on a
   latent (`convergence.csv`). With the same seeds the separated files are identical to the main run.
 - `analyze_results.py` prints every budget vs 50 steps, the TIR breakdown, which signals tell clean from mixture, which
   predict the gain of rerunning at 50, and the controller under leave-one-fold-out validation; writes `metrics/analysis.xlsx`.
+
+## Pipeline baselines and listening
+
+```
+.venv-zs\Scripts\python.exe scripts\pipeline_baseline.py                                   # ~3 min
+.venv-zs\Scripts\python.exe evaluation\evaluate.py --outputs outputs\pipeline_ref --no-references
+.venv-zs\Scripts\python.exe scripts\analyze_results.py --outputs outputs\esc50_v1 --pipeline-from outputs\pipeline_ref
+.venv-zs\Scripts\python.exe scripts\listening_page.py                                       # then open outputs\listening.html
+```
+- `pipeline_baseline.py` passes gt1 and mix.wav through the VAE and vocoder with no separation. gt1 after the
+  pipeline is the best score any ZeroSep output can reach; the mixture after the pipeline is the fair "did nothing".
+- `listening_page.py` builds a page with 3 mixtures per TIR level (the same for everyone), players for the mixture,
+  gt1, gt2, the pipeline ceiling and the outputs, and a short form; "Download answers" saves a CSV.

@@ -3,7 +3,8 @@ adaptive controller tested with leave-one-fold-out validation.
 
 Reads <outputs>/metrics/results.csv (evaluation/evaluate.py) and, when they exist,
 <outputs>/runs.csv (runtimes), <outputs>/metrics/extra_signals.csv (scripts/extra_signals.py) and
-<outputs>/convergence.csv (scripts/run_sep.py --convergence; may sit in another folder: --convergence-from).
+<outputs>/convergence.csv (scripts/run_sep.py --convergence; may sit in another folder: --convergence-from) and the
+pipeline baselines (scripts/pipeline_baseline.py, scored with evaluate.py --no-references): --pipeline-from.
 Prints the tables and writes them to <outputs>/metrics/analysis.xlsx.
 
 The controller: first pass at B steps; if its reference-free signal is below a threshold, run again at 50.
@@ -12,6 +13,7 @@ B and the threshold are chosen on 4 folds and tested on the 5th, five times. Qua
 Usage:
     python scripts/analyze_results.py --outputs outputs/esc50_v1
     python scripts/analyze_results.py --outputs outputs/esc50_v1 --convergence-from outputs/esc50_v1_conv
+    python scripts/analyze_results.py --outputs outputs/esc50_v1 --pipeline-from outputs/pipeline_ref
 """
 import argparse
 import sys
@@ -42,8 +44,12 @@ def fmt(m, h):
     return f"{m:+.4f} ± {h:.4f}"
 
 
-def load(outputs, dataset, conv_dir=None):
+def load(outputs, dataset, conv_dir=None, pipe_dir=None):
     res = pd.read_csv(outputs / "metrics" / "results.csv")
+    if pipe_dir is not None:
+        pr = pd.read_csv(Path(pipe_dir) / "metrics" / "results.csv")
+        pr = pr[pr.variant.isin(["_ref_pipe_gt1", "_ref_pipe_mix"])]
+        res = pd.concat([res[~res.variant.isin(pr.variant.unique())], pr], ignore_index=True)
     meta = pd.read_csv(dataset / "metadata.csv").set_index("mix_id")
     extra = outputs / "metrics" / "extra_signals.csv"
     if extra.exists():
@@ -84,6 +90,36 @@ def table_vs50(out):
             row[k] = fmt(m, h) + (" *" if p < 0.05 else "")
         rows.append(row)
     return pd.DataFrame(rows)
+
+
+def table_references(out, ref):
+    """Mean score of the references and of the outputs; with the pipeline baselines, the fair comparison."""
+    variants = [v for v in ["_ref_mix", "_ref_pipe_mix", "_ref_pipe_gt1", "_ref_gt1"]
+                if v in ref.index.get_level_values("variant")]
+    names = {"_ref_mix": "mixture (original file)", "_ref_pipe_mix": "mixture after VAE+vocoder",
+             "_ref_pipe_gt1": "clean target after VAE+vocoder (ceiling)", "_ref_gt1": "clean target (original file)"}
+    rows = [{"what": names[v], **{k: round(ref.xs(v, level="variant")[k].mean(), 4) for k in METRICS}} for v in variants]
+    pm = out.groupby(["mix_id", "steps"])[METRICS].mean()
+    for b in sorted(out.steps.unique()):
+        rows.append({"what": f"ZeroSep {b} steps", **{k: round(pm.xs(b, level="steps")[k].mean(), 4) for k in METRICS}})
+    t = pd.DataFrame(rows)
+    fair = None
+    if {"_ref_pipe_mix", "_ref_pipe_gt1"} <= set(variants):
+        lo, hi = ref.xs("_ref_pipe_mix", level="variant"), ref.xs("_ref_pipe_gt1", level="variant")
+        fr = []
+        for b in sorted(out.steps.unique()):
+            ob = out[out.steps == b]
+            r = {"steps": b}
+            for k in ("clap_a", "lpaps"):
+                better = (ob[k].values < ob.mix_id.map(lo[k]).values) if k in LOWER_IS_BETTER else \
+                         (ob[k].values > ob.mix_id.map(lo[k]).values)
+                span = ob.mix_id.map(hi[k]) - ob.mix_id.map(lo[k])
+                pos = (ob[k] - ob.mix_id.map(lo[k])) / span.where(span.abs() > 1e-6)
+                r[f"{k}: better than mixture-after-pipeline"] = f"{100 * better.mean():.0f}%"
+                r[f"{k}: position 0=mix,1=ceiling (median)"] = round(float(pos.median()), 3)
+            fr.append(r)
+        fair = pd.DataFrame(fr)
+    return t, fair
 
 
 def table_tir(out, ref):
@@ -215,12 +251,14 @@ def main(argv=None):
     ap.add_argument("--outputs", required=True)
     ap.add_argument("--dataset", default="data/esc50_v1")
     ap.add_argument("--convergence-from", help="folder with convergence.csv, if not --outputs")
+    ap.add_argument("--pipeline-from", help="folder of scripts/pipeline_baseline.py, scored by evaluate.py")
     ap.add_argument("--delta", type=float, default=0.01, help="allowed mean CLAP-A drop vs 50 steps when choosing")
     ap.add_argument("--overhead", type=float, default=0.0, help="seconds the controller signal costs per file")
     args = ap.parse_args(argv)
     outputs, dataset = (ROOT / args.outputs).resolve(), (ROOT / args.dataset).resolve()
     conv_dir = (ROOT / args.convergence_from).resolve() if args.convergence_from else None
-    out, ref, meta, times, has_conv, has_runs = load(outputs, dataset, conv_dir)
+    pipe_dir = (ROOT / args.pipeline_from).resolve() if args.pipeline_from else None
+    out, ref, meta, times, has_conv, has_runs = load(outputs, dataset, conv_dir, pipe_dir)
 
     pd.set_option("display.width", 200, "display.max_columns", 20)
     sheets = {}
@@ -228,6 +266,15 @@ def main(argv=None):
           f"seeds {sorted(map(int, out.seed.unique()))}; "
           f"runtimes from {'runs.csv' if has_runs else 'the pilot (no runs.csv)'}: "
           + ", ".join(f"{b}: {t:.2f}s" for b, t in sorted(times.items())))
+    reft, fair = table_references(out, ref)
+    print(f"\n== 0. references vs outputs (mean)\n{reft.to_string(index=False)}")
+    sheets["0"] = reft
+    if fair is not None:
+        print(f"\n== 0b. fair comparison: outputs between mixture-after-pipeline (0) and clean-after-pipeline (1)\n"
+              f"{fair.to_string(index=False)}")
+        sheets["0b"] = fair
+    elif pipe_dir is None:
+        print("(no pipeline baselines: run scripts/pipeline_baseline.py, then --pipeline-from)")
     for title, df in [("1. each budget vs 50 steps (paired, mean ± 95% CI, * p<0.05)", table_vs50(out)),
                       ("2. CLAP-T margin by TIR", table_tir(out, ref)),
                       ("3. does the signal tell clean from mixture?", discriminability(ref, out)),

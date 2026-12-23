@@ -225,6 +225,18 @@ class ZeroSep:
         if self.device != "cpu":
             self.torch.cuda.synchronize()
 
+    def reconstruct(self, wav_path):
+        """The same pipeline without any diffusion: VAE encode -> VAE decode -> vocoder.
+        Shows how much the pipeline alone changes a sound (the best score a separated output could reach)."""
+        torch = self.torch
+        x0, _, _ = self._load(str(wav_path), self.fn_stft, device=self.device, stft=True, model_sr=self.ldm.get_sr())
+        with torch.inference_mode():
+            x_dec = self.ldm.vae_decode(self.ldm.vae_encode(x0))
+            if x_dec.dim() < 4:
+                x_dec = x_dec[None]
+            audio = self.ldm.decode_to_mel(x_dec)
+        return audio.detach().float().cpu().numpy().reshape(-1)
+
     def separate(self, wav_path, prompt, seed):
         """Returns (waveform as float32 numpy, inference seconds, convergence dict or None)."""
         torch = self.torch
